@@ -1,7 +1,7 @@
 import { execFileSync, execSync } from "node:child_process";
 import { afterAll, describe, expect, it } from "vitest";
 
-const ADMIN = "postgresql://jafson:jafson@localhost:5432/postgres", url = (d: string) => `postgresql://jafson:jafson@localhost:5432/${d}`;
+const ADMIN = "postgresql://rashem:rashem@localhost:5432/postgres", url = (d: string) => `postgresql://rashem:rashem@localhost:5432/${d}`;
 const psql = (d: string, q: string) => execFileSync("psql", [url(d), "-Atc", q], { encoding: "utf8" }).trim();
 const dbs: string[] = [];
 const seeded = (extra: Record<string, string>) => {

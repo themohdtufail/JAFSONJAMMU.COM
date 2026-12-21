@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** Bill OS -> JAFSON Commerce event contract, schema_version 1 (spec §4.3). */
+/** Bill OS -> RASHEM ROOH Commerce event contract, schema_version 1 (spec §4.3). */
 const line = z.object({
   sku: z.string().min(1),
   quantity: z.number().int().positive(),

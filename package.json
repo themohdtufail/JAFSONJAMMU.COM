@@ -1,5 +1,5 @@
 {
-  "name": "jafson-commerce",
+  "name": "rashem-commerce",
   "private": true,
   "packageManager": "pnpm@10.28.0",
   "engines": {
@@ -8,9 +8,9 @@
   "scripts": {
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
-    "dev": "pnpm -r --parallel --filter @jafson/api --filter @jafson/web --filter @jafson/admin dev",
-    "db:setup": "pnpm --filter @jafson/api db:setup",
-    "db:seed": "pnpm --filter @jafson/api db:seed",
+    "dev": "pnpm -r --parallel --filter @rashem/api --filter @rashem/web --filter @rashem/admin dev",
+    "db:setup": "pnpm --filter @rashem/api db:setup",
+    "db:seed": "pnpm --filter @rashem/api db:seed",
     "e2e": "node tests/e2e/smoke.mjs"
   },
   "devDependencies": {

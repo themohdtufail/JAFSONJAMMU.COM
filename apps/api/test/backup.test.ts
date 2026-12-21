@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
-const ADMIN = "postgresql://jafson:jafson@localhost:5432/postgres", url = (d: string) => `postgresql://jafson:jafson@localhost:5432/${d}`;
+const ADMIN = "postgresql://rashem:rashem@localhost:5432/postgres", url = (d: string) => `postgresql://rashem:rashem@localhost:5432/${d}`;
 const psql = (u: string, sql: string) => execFileSync("psql", [u, "-v", "ON_ERROR_STOP=1", "-Atc", sql], { encoding: "utf8" }).trim();
 const dbs: string[] = [];
 const mk = (n: string) => { const d = `${n}_${Date.now()}`; dbs.push(d); psql(ADMIN, `CREATE DATABASE ${d}`); return d; };

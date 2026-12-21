@@ -2,7 +2,7 @@
 // Run: node tests/e2e/csp.mjs
 import { chromium } from "playwright";
 const W = process.env.WEB_URL ?? "http://localhost:3000", A = process.env.ADMIN_URL ?? "http://localhost:3001";
-const email = process.env.ADMIN_EMAIL ?? "owner@jafson.local", password = process.env.ADMIN_PASSWORD ?? "dev-owner-password-123";
+const email = process.env.ADMIN_EMAIL ?? "owner@rashemrooh.local", password = process.env.ADMIN_PASSWORD ?? "dev-owner-password-123";
 const b = await chromium.launch(); const bad = []; let pages = 0;
 const watch = async (p, tag) => { await p.addInitScript(() => { document.addEventListener("securitypolicyviolation", (e) => (window.__csp = [...(window.__csp ?? []), `${e.violatedDirective} ${e.blockedURI}`])); }); p.on("console", (m) => { if (/Content.Security.Policy/i.test(m.text())) bad.push(`${tag}: ${m.text().slice(0, 160)}`); }); };
 const check = async (p, tag) => { pages++; const v = await p.evaluate(() => window.__csp ?? []); for (const x of v) bad.push(`${tag}: ${x}`); };

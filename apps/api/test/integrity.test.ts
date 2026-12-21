@@ -7,7 +7,7 @@ import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 /** Runs against its own throwaway database (migrations + seed), because other tests deliberately bend balances. */
-const ADMIN = "postgresql://jafson:jafson@localhost:5432/postgres", dbName = `integ_${Date.now()}`, url = `postgresql://jafson:jafson@localhost:5432/${dbName}`;
+const ADMIN = "postgresql://rashem:rashem@localhost:5432/postgres", dbName = `integ_${Date.now()}`, url = `postgresql://rashem:rashem@localhost:5432/${dbName}`;
 let app: INestApplication, saved: string | undefined; const A = { "x-admin-key": "test-admin" }; const api = () => request(app.getHttpServer());
 const sql = (q: string) => execFileSync("psql", [url, "-v", "ON_ERROR_STOP=1", "-Atc", q], { encoding: "utf8" }).trim();
 const run = async () => (await api().get("/v1/admin/integrity").set(A)).body.data as { ok: boolean; checks: { name: string; ok: boolean; problems: string[] }[] };

@@ -106,7 +106,7 @@ describe("Bill OS integration acceptance (spec 4.6)", () => {
   });
 
   it("no direct database coupling: the adapter depends on HTTP and its own SQLite file only", () => {
-    const pkg = JSON.parse(readFileSync("../../integrations/bill-os-adapter/package.json", "utf8")); expect(Object.keys(pkg.dependencies)).toEqual(["@jafson/validation"]);
+    const pkg = JSON.parse(readFileSync("../../integrations/bill-os-adapter/package.json", "utf8")); expect(Object.keys(pkg.dependencies)).toEqual(["@rashem/validation"]);
     for (const f of ["outbox", "client", "flush"]) { const src = readFileSync(`../../integrations/bill-os-adapter/src/${f}.ts`, "utf8"); expect(src).not.toMatch(/prisma|from "pg"|postgres/i); }
   });
 });

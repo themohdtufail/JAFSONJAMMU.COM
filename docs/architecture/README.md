@@ -1,4 +1,4 @@
-# RASHEM ROOH commerce: architecture notes (formerly JAFSON Commerce)
+# RASHEM ROOH commerce: architecture notes (formerly RASHEM ROOH Commerce)
 
 Modular monolith (NestJS) over PostgreSQL; this repo currently holds **slice 1**:
 
@@ -21,7 +21,7 @@ Modular monolith (NestJS) over PostgreSQL; this repo currently holds **slice 1**
 3. Auth, catalogue, then storefront/checkout.
 
 ## Storefront (`apps/web`)
-Next.js 15 app router, reading the catalogue and stock from the API. Bag and wishlist live in the browser and, for signed-in customers, on the server (merged at sign-in). Checkout recalculates every price on the server. Photos are Unsplash placeholders until JAFSON's own shoot. Browser security headers and a Content-Security-Policy are set in `next.config.mjs` and checked by `tests/e2e/csp.mjs`.
+Next.js 15 app router, reading the catalogue and stock from the API. Bag and wishlist live in the browser and, for signed-in customers, on the server (merged at sign-in). Checkout recalculates every price on the server. Photos are Unsplash placeholders until RASHEM ROOH's own shoot. Browser security headers and a Content-Security-Policy are set in `next.config.mjs` and checked by `tests/e2e/csp.mjs`.
 
 ## Other documents
 `roadmap.md` (phases, audited defects, what is verified), `release-checklist.md` (launch gates), `gst.md`, `payments.md`, `brand.md`, `spec.md` (approved requirements), and `deploy/README.md` (hosting, backups, migrations).

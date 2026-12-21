@@ -1,5 +1,5 @@
 {
-  "name": "@jafson/admin",
+  "name": "@rashem/admin",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -9,7 +9,7 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@jafson/design-tokens": "workspace:*",
+    "@rashem/design-tokens": "workspace:*",
     "jsbarcode": "3.12.1",
     "next": "15.5.29",
     "qrcode": "1.5.4",

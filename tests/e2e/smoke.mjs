@@ -3,7 +3,7 @@
 //   ADMIN_EMAIL / ADMIN_PASSWORD (defaults match the local dev seed). Run: node tests/e2e/smoke.mjs
 import { chromium } from "playwright";
 const W = process.env.WEB_URL ?? "http://localhost:3000", A = process.env.ADMIN_URL ?? "http://localhost:3001";
-const email = process.env.ADMIN_EMAIL ?? "owner@jafson.local", password = process.env.ADMIN_PASSWORD ?? "dev-owner-password-123";
+const email = process.env.ADMIN_EMAIL ?? "owner@rashemrooh.local", password = process.env.ADMIN_PASSWORD ?? "dev-owner-password-123";
 const phone = "98765" + String(Math.floor(10000 + Math.random() * 89999));
 let step = 0; const ok = (m) => console.log(`✓ ${++step}. ${m}`);
 const must = (c, m) => { if (!c) throw new Error(m); };

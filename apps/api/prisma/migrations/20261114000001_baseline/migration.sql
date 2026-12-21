@@ -72,7 +72,7 @@ CREATE TABLE "Product" (
     "id" UUID NOT NULL,
     "slug" TEXT NOT NULL,
     "name" TEXT NOT NULL,
-    "brand" TEXT NOT NULL DEFAULT 'Jafson',
+    "brand" TEXT NOT NULL DEFAULT 'RASHEM ROOH',
     "description" TEXT NOT NULL,
     "collection" TEXT NOT NULL,
     "categoryId" UUID NOT NULL,

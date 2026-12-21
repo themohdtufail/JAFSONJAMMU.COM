@@ -4,7 +4,7 @@
 import { chromium } from "playwright";
 import { randomUUID } from "node:crypto";
 const API = process.env.API_URL ?? "http://localhost:4000/v1", W = process.env.WEB_URL ?? "http://localhost:3000", A = process.env.ADMIN_URL ?? "http://localhost:3001";
-const email = process.env.ADMIN_EMAIL ?? "owner@jafson.local", password = process.env.ADMIN_PASSWORD ?? "dev-owner-password-123"; const shots = process.argv[2];
+const email = process.env.ADMIN_EMAIL ?? "owner@rashemrooh.local", password = process.env.ADMIN_PASSWORD ?? "dev-owner-password-123"; const shots = process.argv[2];
 const must = (c, m) => { if (!c) throw new Error(m); }; let n = 0; const ok = (m) => console.log(`✓ ${++n}. ${m}`);
 const call = async (path, o = {}, token) => { const r = await fetch(API + path, { method: o.body ? "POST" : o.method ?? "GET", headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: o.body ? JSON.stringify(o.body) : undefined }); const j = await r.json(); if (!j.success) throw new Error(`${path}: ${j.error?.code} ${j.error?.message}`); return j.data; };
 const pdp = async (slug, token) => { const r = await fetch(`${API}/admin/products/${slug}`, { method: "PATCH", headers: { "content-type": "application/json", authorization: `Bearer ${token}` }, body: JSON.stringify({ hsnCode: "6205" }) }); must(r.ok, "set HSN"); };

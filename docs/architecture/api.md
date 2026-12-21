@@ -2,10 +2,10 @@
 
 Run locally (needs Postgres; `DATABASE_URL` in `apps/api/.env`, see `.env.example`):
 
-    pnpm --filter @jafson/api db:setup   # schema + CHECK constraints + append-only trigger + sequences
-    pnpm --filter @jafson/api db:seed    # 16 products, 135 variants, showroom stock, Jammu pincodes
-    pnpm --filter @jafson/api dev        # http://localhost:4000/v1
-    pnpm --filter @jafson/api test       # e2e against a real jafson_test database
+    pnpm --filter @rashem/api db:setup   # schema + CHECK constraints + append-only trigger + sequences
+    pnpm --filter @rashem/api db:seed    # 16 products, 135 variants, showroom stock, Jammu pincodes
+    pnpm --filter @rashem/api dev        # http://localhost:4000/v1
+    pnpm --filter @rashem/api test       # e2e against a real rashem_test database
 
 ## What is real
 - Catalogue with live availability; checkout quote/serviceability; orders with server-side pricing + GST split.

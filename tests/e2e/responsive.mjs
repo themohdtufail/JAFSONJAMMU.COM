@@ -2,7 +2,7 @@
 // Needs API, storefront (3000) and back-office (3001) running. Run: node tests/e2e/responsive.mjs [screenshot-dir]
 import { chromium } from "playwright";
 const W = process.env.WEB_URL ?? "http://localhost:3000", A = process.env.ADMIN_URL ?? "http://localhost:3001"; const shots = process.argv[2];
-const email = process.env.ADMIN_EMAIL ?? "owner@jafson.local", password = process.env.ADMIN_PASSWORD ?? "dev-owner-password-123";
+const email = process.env.ADMIN_EMAIL ?? "owner@rashemrooh.local", password = process.env.ADMIN_PASSWORD ?? "dev-owner-password-123";
 const SCREENS = [["phone-small", 320, 568], ["phone", 375, 667], ["phone-large", 414, 896], ["phone-landscape", 667, 375], ["tablet", 768, 1024], ["tablet-landscape", 1024, 768], ["laptop", 1366, 768], ["desktop", 1920, 1080], ["wide", 2560, 1440]];
 const shopPages = ["/", "/collections/men", "/collections/kids", "/products/__FIRST__", "/checkout", "/track", "/wishlist", "/account", "/returns", "/size-guide", "/pages/about", "/pages/faq", "/pages/shipping", "/pages/contact", "/pages/privacy", "/pages/terms"];
 const adminPages = ["/", "/orders", "/orders/__ORDER__", "/inventory", "/products", "/returns", "/customers", "/promotions", "/messages", "/reports", "/gst", "/store-ops", "/audit", "/security", "/staff"];

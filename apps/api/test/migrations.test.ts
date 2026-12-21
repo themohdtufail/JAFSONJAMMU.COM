@@ -2,8 +2,8 @@ import { execFileSync, execSync, spawnSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
 
-const ADMIN = "postgresql://jafson:jafson@localhost:5432/postgres";
-const url = (db: string) => `postgresql://jafson:jafson@localhost:5432/${db}`;
+const ADMIN = "postgresql://rashem:rashem@localhost:5432/postgres";
+const url = (db: string) => `postgresql://rashem:rashem@localhost:5432/${db}`;
 const psql = (db: string, sql: string) => execFileSync("psql", [db.startsWith("postgresql") ? db : url(db), "-v", "ON_ERROR_STOP=1", "-Atc", sql], { encoding: "utf8" }).trim();
 const dbs: string[] = [];
 const N = readdirSync("prisma/migrations", { withFileTypes: true }).filter((d) => d.isDirectory()).length;

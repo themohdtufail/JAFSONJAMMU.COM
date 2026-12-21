@@ -33,7 +33,7 @@ Status: **PASS** (automated test or script proves it), **PARTIAL** (built and te
 |---|---|---|
 | All critical automated tests pass | PASS | `pnpm -r test` (API, ledger, contract); browser: smoke, account sync, accessibility, CSP, GST journey |
 | No unresolved critical or high security vulnerabilities | PASS | `pnpm audit` reports none (production and dev); audited defects D1 to D13 fixed (`roadmap.md`). Needs an independent penetration test before taking real money |
-| Inventory reconciliation passes | PASS (tooling) | `pnpm --filter @jafson/api integrity` and Admin > integrity endpoint. Run against production data before launch |
+| Inventory reconciliation passes | PASS (tooling) | `pnpm --filter @rashem/api integrity` and Admin > integrity endpoint. Run against production data before launch |
 | Payment reconciliation passes | PARTIAL | In-system checks pass; settlement reports from Razorpay still need to be compared |
 | Bill OS integration acceptance passes | PARTIAL | Automated for the contract; real Bill OS pending |
 | Backup restoration passes | PARTIAL | See criterion 17 |

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, STATUS_TEMPLATE } from "./templates";
 
-const c = { number: "JF100123", name: "Asha Verma", trackUrl: "https://jafson.example/order/JF100123?phone=9876543210", totalRupees: "₹4,634", pickupCode: "123456" };
+const c = { number: "JF100123", name: "Asha Verma", trackUrl: "https://rashemrooh.example/order/JF100123?phone=9876543210", totalRupees: "₹4,634", pickupCode: "123456" };
 describe("notification templates", () => {
   it("covers every customer-visible status and no internal ones", () => { expect(Object.keys(STATUS_TEMPLATE).sort()).toEqual(["CANCELLED", "COLLECTED", "CONFIRMED", "DELIVERED", "DISPATCHED", "READY_FOR_PICKUP"]); });
   it("mentions the order, uses the first name, and carries the link", () => {

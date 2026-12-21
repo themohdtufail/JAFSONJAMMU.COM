@@ -1,4 +1,4 @@
-import { billOsEventSchema, type BillOsEvent } from "@jafson/validation";
+import { billOsEventSchema, type BillOsEvent } from "@rashem/validation";
 
 export interface Balance {
   onHand: number;

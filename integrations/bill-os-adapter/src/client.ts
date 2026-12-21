@@ -1,6 +1,6 @@
 export interface SendResult { eventId: string | null; status: string; reason?: string; detail?: string; discrepancies?: number }
 
-/** HTTP client for the JAFSON sync API. It speaks only the public integration endpoints; nothing here touches the commerce database. */
+/** HTTP client for the RASHEM ROOH sync API. It speaks only the public integration endpoints; nothing here touches the commerce database. */
 export function createClient(o: { baseUrl: string; apiKey: string; timeoutMs?: number; fetchImpl?: typeof fetch }) {
   const f = o.fetchImpl ?? fetch, base = o.baseUrl.replace(/\/$/, "");
   const call = async (path: string, body?: unknown) => {

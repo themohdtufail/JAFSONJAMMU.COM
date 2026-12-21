@@ -1,6 +1,6 @@
 # RASHEM ROOH commerce platform: engineering handoff
 
-The brand was JAFSON JAMMU until December 2026. Internal names (`@jafson/*` packages, `JAFSON_JAMMU_SHOWROOM`, Render service names, database names) were kept on purpose; see `docs/architecture/brand.md`.
+The brand was RASHEM ROOH until December 2026. Internal names (`@rashem/*` packages, `JAFSON_JAMMU_SHOWROOM`, Render service names, database names) were kept on purpose; see `docs/architecture/brand.md`.
 
 Read in this order: this file, `docs/architecture/spec.md` (the approved requirements baseline), `docs/architecture/roadmap.md` (phases, status, known defects), then the topic notes in `docs/architecture/`.
 
@@ -19,7 +19,7 @@ Read in this order: this file, `docs/architecture/spec.md` (the approved require
     pnpm install
     pnpm db:setup && pnpm db:seed          # needs Postgres and apps/api/.env
     pnpm -r typecheck
-    pnpm -r test                           # API tests run against a real jafson_test database
+    pnpm -r test                           # API tests run against a real rashem_test database
     pnpm e2e                               # browser smoke; needs API, web and admin running
     node tests/e2e/gst.mjs                 # GST journey; needs the API in tax mode
 

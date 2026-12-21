@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 import type { DatabaseSync as DB } from "node:sqlite";
-import { billOsEventSchema, type BillOsEvent } from "@jafson/validation";
+import { billOsEventSchema, type BillOsEvent } from "@rashem/validation";
 
 /**
  * Durable local outbox (spec 4.2 and 4.5). Every Bill OS event is written here BEFORE any network call, so a sale is never lost when the

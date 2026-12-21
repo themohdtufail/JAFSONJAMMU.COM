@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { billOsEventSchema } from "@jafson/validation";
+import { billOsEventSchema } from "@rashem/validation";
 import { PrismaService, Tx } from "../common/prisma.service";
 import { cfg } from "../common/config";
 import { InventoryService } from "../inventory/inventory.service";

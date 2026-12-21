@@ -2,7 +2,7 @@
 // Run: node tests/e2e/password.mjs
 import { chromium } from "playwright";
 const API = process.env.API_URL ?? "http://localhost:4000/v1", A = process.env.ADMIN_URL ?? "http://localhost:3001";
-const owner = { email: process.env.ADMIN_EMAIL ?? "owner@jafson.local", password: process.env.ADMIN_PASSWORD ?? "dev-owner-password-123" };
+const owner = { email: process.env.ADMIN_EMAIL ?? "owner@rashemrooh.local", password: process.env.ADMIN_PASSWORD ?? "dev-owner-password-123" };
 const email = `pw-${Date.now()}@example.test`, first = "first-secret-phrase-1", second = "river-lantern-copper-field-9";
 let n = 0; const ok = (m) => console.log(`✓ ${++n}. ${m}`); const must = (c, m) => { if (!c) throw new Error(m); };
 const call = async (p, body, tok) => { const r = await fetch(API + p, { method: "POST", headers: { "content-type": "application/json", ...(tok ? { authorization: `Bearer ${tok}` } : {}) }, body: JSON.stringify(body) }); return { status: r.status, json: await r.json() }; };

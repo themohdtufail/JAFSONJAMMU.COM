@@ -1,15 +1,15 @@
-# JAFSON JAMMU
+# RASHEM ROOH
 ## Technical Implementation & Engineering Specification
 
 **Document version:** 1.0  
 **Status:** Approved requirements baseline  
 **Parent company:** Chameron Industries Pvt. Ltd.  
-**Consumer brand:** JAFSON JAMMU  
+**Consumer brand:** RASHEM ROOH  
 **Product:** Men's and Kids' Fashion E-commerce  
 **Market:** India  
 **Platforms:** Web, Android, iOS, Admin  
 **POS:** Chameron Bill OS  
-**Primary fulfilment location:** JAFSON Jammu Showroom  
+**Primary fulfilment location:** RASHEM ROOH Jammu Showroom  
 **Delivery:** Local delivery, nationwide courier and showroom pickup  
 **Inventory:** Unified inventory system  
 **Brand direction:** Complete original identity redesign
@@ -20,7 +20,7 @@
 
 ## 1.1 Business objective
 
-Develop a complete, independently owned fashion commerce platform for JAFSON JAMMU.
+Develop a complete, independently owned fashion commerce platform for RASHEM ROOH.
 
 The platform must allow customers throughout India to browse and purchase men's and kids' clothing while maintaining real-time inventory coordination with the Jammu physical showroom through Chameron Bill OS.
 
@@ -41,7 +41,7 @@ The platform consists of:
 
 ### Included in version 1
 
-- Complete JAFSON brand redesign.
+- Complete RASHEM ROOH brand redesign.
 - Responsive e-commerce website.
 - Android and iOS applications.
 - Men's and Kids' collections.
@@ -169,12 +169,12 @@ Staff and business operations.
 Authentication, commerce logic, inventory, transactions and integrations.
 
 ### POS connector
-A separate integration module responsible for exchanging validated business events between Bill OS and JAFSON Commerce.
+A separate integration module responsible for exchanging validated business events between Bill OS and RASHEM ROOH Commerce.
 
 ## 2.5 Monorepo structure
 
 ```text
-jafson-commerce/
+rashem-commerce/
 │
 ├── apps/
 │   ├── web/
@@ -753,7 +753,7 @@ The inbox and outbox tables must include unique event identifiers and retry meta
 
 ## 4.1 System of record
 
-JAFSON Commerce PostgreSQL is the central inventory ledger.
+RASHEM ROOH Commerce PostgreSQL is the central inventory ledger.
 
 Bill OS is the showroom billing and sales interface.
 
@@ -784,7 +784,7 @@ BILL OS INTEGRATION ADAPTER
 AUTHENTICATED SYNC API
           |
           v
-JAFSON INTEGRATION SERVICE
+RASHEM ROOH INTEGRATION SERVICE
           |
      EVENT VALIDATION
           |
@@ -1080,7 +1080,7 @@ All write operations require explicit permission checks.
 
 ## 6.1 Brand identity
 
-Develop a completely original JAFSON identity.
+Develop a completely original RASHEM ROOH identity.
 
 Design direction: editorial fashion, contemporary retail and distinctive typography.
 
@@ -1249,7 +1249,7 @@ The final logo, typography, colour tokens, iconography and motion specifications
 
 ### W15 — Static information
 
-- About JAFSON.
+- About RASHEM ROOH.
 - Contact.
 - FAQs.
 - Privacy.
@@ -1547,7 +1547,7 @@ Failed, cancelled and returned states must be handled separately.
 - Privacy and consent workflows.
 - Secure account deletion.
 
-Never store card credentials or CVV in JAFSON databases.
+Never store card credentials or CVV in RASHEM ROOH databases.
 
 # 10. INFRASTRUCTURE AND DEPLOYMENT
 
@@ -1932,10 +1932,10 @@ Implementation priority:
 
 The Bill OS integration and inventory model must be validated early. They are the highest-risk architectural dependencies.
 
-**Final architectural principle:** JAFSON Commerce owns the central product, order and inventory records. Bill OS operates the showroom sales interface through a controlled, auditable synchronization contract. Neither system should silently overwrite the other's transactions.
+**Final architectural principle:** RASHEM ROOH Commerce owns the central product, order and inventory records. Bill OS operates the showroom sales interface through a controlled, auditable synchronization contract. Neither system should silently overwrite the other's transactions.
 
 ---
 
 **Document owner:** Chameron Industries Pvt. Ltd.  
-**Product:** JAFSON JAMMU  
+**Product:** RASHEM ROOH  
 **Specification status:** Approved requirements baseline; detailed implementation and integration validation required before production acceptance.

@@ -8,7 +8,7 @@ import { useLoad } from "@/components/Shell";
 
 interface Tag { name: string; brand: string; fabric: string; fit: string; variants: { sku: string; colour: string; size: string; pricePaise: number; mrpPaise: number }[] }
 
-/** Hang tags to the brand kit: 55 x 90 mm. Front is the metallic logo on midnight with no pattern; back carries brand, product, size, colour, MRP, price, barcode and "Jafson Jammu" at 7pt. */
+/** Hang tags to the brand kit: 55 x 90 mm. Front is the metallic logo on midnight with no pattern; back carries brand, product, size, colour, MRP, price, barcode and "RASHEM ROOH" at 7pt. */
 export default function Tags() {
   const { slug } = useParams<{ slug: string }>(); const { data, err } = useLoad(() => adm<Tag>(`/admin/products/${slug}/tags`), [slug]);
   const [copies, setCopies] = useState<Record<string, number>>({}); const [off, setOff] = useState<Record<string, boolean>>({});

@@ -1,5 +1,5 @@
 {
-  "name": "@jafson/api",
+  "name": "@rashem/api",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -16,7 +16,7 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
-    "@jafson/validation": "workspace:*",
+    "@rashem/validation": "workspace:*",
     "@nestjs/common": "11.2.9",
     "@nestjs/core": "11.2.9",
     "@nestjs/jwt": "11.0.2",

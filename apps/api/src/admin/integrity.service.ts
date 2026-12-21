@@ -5,7 +5,7 @@ export interface Check { name: string; ok: boolean; checked: number; problems: s
 
 /**
  * Read-only consistency checks across the ledger, orders, payments, refunds and tax documents (spec release gates: inventory and payment reconciliation).
- * Nothing is changed; each check lists what disagrees so a person can decide. Run it before launch and then regularly (`pnpm --filter @jafson/api integrity`).
+ * Nothing is changed; each check lists what disagrees so a person can decide. Run it before launch and then regularly (`pnpm --filter @rashem/api integrity`).
  */
 @Injectable()
 export class IntegrityService {

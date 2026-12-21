@@ -87,7 +87,7 @@ Coupon box and discount lines (checkout, order, invoice), optional email at chec
 Not done: a redesign or new photography (the photos are stock), editing product images and descriptions from the back-office, dark theme.
 
 ### Phase 7: release readiness. TOOLING DONE, LAUNCH GATES OPEN
-`release-checklist.md` maps spec sections 13 and 14 to evidence and lists what is still open. Added `pnpm --filter @jafson/api integrity` (read-only reconciliation of stock, payments, refunds, invoices, numbering and messages), concurrency tests (40 buyers for 6 units; online against showroom sales; dispatch under load), encrypted backup and restore with tests, CI running all of it.
+`release-checklist.md` maps spec sections 13 and 14 to evidence and lists what is still open. Added `pnpm --filter @rashem/api integrity` (read-only reconciliation of stock, payments, refunds, invoices, numbering and messages), concurrency tests (40 buyers for 6 units; online against showroom sales; dispatch under load), encrypted backup and restore with tests, CI running all of it.
 Open and not doable from the repository: staging environment, uptime alerting and on-call, the real Bill OS integration, live Razorpay/MSG91/Resend/Sentry verification, independent penetration test, legal text, real catalogue and photos, mobile apps.
 
 ## Final verification (this pass)
@@ -114,7 +114,7 @@ Run it with the three apps up: `node tests/e2e/responsive.mjs [screenshot-dir]` 
 - Deploy needed (owner approval): jafson-api (applies the additive media and CMS migration), jafson-web, jafson-admin.
 
 ## Rebrand to RASHEM ROOH (Dec 2026)
-- Done in code: logos (SVG), tokens, fonts, hero and Kids styling, footer, titles, manifest, emails and SMS text, invoices, slips, hang tags, default pages and home content, authenticator label, new migration `20261221000001_rashem_rooh_brand` (default brand plus renaming products branded exactly "Jafson"). API tests 212 of 212 pass.
+- Done in code: logos (SVG), tokens, fonts, hero and Kids styling, footer, titles, manifest, emails and SMS text, invoices, slips, hang tags, default pages and home content, authenticator label, new migration `20261221000001_rashem_rooh_brand` (default brand plus renaming products branded exactly "RASHEM ROOH"). API tests 212 of 212 pass.
 - Needs owner approval to take effect: deploy of jafson-api (runs the migration, which updates demo product rows), jafson-web and jafson-admin.
-- Needs owner input: real contact details (email, Instagram, store towns, website address), domain and Render/Cloudflare names (`jafson*`), whether to rename internal identifiers, GSTIN/CIN.
+- Needs owner input: real contact details (email, Instagram, store towns, website address), domain and Render/Cloudflare names (`jafson*`), the stock-location code, GSTIN/CIN.
 - Not re-run after the rebrand: browser audits (a11y, responsive, csp, smoke, perf).

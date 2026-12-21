@@ -10,12 +10,12 @@ jobs:
     services:
       postgres:
         image: postgres:16
-        env: { POSTGRES_USER: jafson, POSTGRES_PASSWORD: jafson, POSTGRES_DB: postgres }
+        env: { POSTGRES_USER: rashem, POSTGRES_PASSWORD: rashem, POSTGRES_DB: postgres }
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U jafson" --health-interval 5s --health-timeout 5s --health-retries 10
+          --health-cmd "pg_isready -U rashem" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      DATABASE_URL: postgresql://jafson:jafson@localhost:5432/jafson
+      DATABASE_URL: postgresql://rashem:rashem@localhost:5432/rashem
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -29,7 +29,7 @@ jobs:
       - name: Unit and API tests (real Postgres)
         run: pnpm test
       - name: Build storefront and back-office
-        run: pnpm --filter @jafson/web build && pnpm --filter @jafson/admin build
+        run: pnpm --filter @rashem/web build && pnpm --filter @rashem/admin build
 
   e2e:
     needs: check
@@ -37,19 +37,19 @@ jobs:
     services:
       postgres:
         image: postgres:16
-        env: { POSTGRES_USER: jafson, POSTGRES_PASSWORD: jafson, POSTGRES_DB: jafson }
+        env: { POSTGRES_USER: rashem, POSTGRES_PASSWORD: rashem, POSTGRES_DB: rashem }
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U jafson" --health-interval 5s --health-timeout 5s --health-retries 10
+          --health-cmd "pg_isready -U rashem" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      DATABASE_URL: postgresql://jafson:jafson@localhost:5432/jafson
+      DATABASE_URL: postgresql://rashem:rashem@localhost:5432/rashem
       JWT_SECRET: ci-only-secret-ci-only-secret-ci-only
       ADMIN_API_KEY: ci-admin-key
       BILL_OS_API_KEY: ci-billos-key
       PAYMENT_WEBHOOK_SECRET: ci-webhook-secret
       PAYMENTS_PROVIDER: mock
       OTP_DEV_ECHO: "1"
-      ADMIN_BOOTSTRAP_EMAIL: owner@jafson.local
+      ADMIN_BOOTSTRAP_EMAIL: owner@rashemrooh.local
       ADMIN_BOOTSTRAP_PASSWORD: ci-owner-password-123
     steps:
       - uses: actions/checkout@v4
@@ -59,7 +59,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: sudo apt-get update && sudo apt-get install -y postgresql-client
       - run: pnpm db:setup && pnpm db:seed
-      - run: pnpm --filter @jafson/web build && pnpm --filter @jafson/admin build
+      - run: pnpm --filter @rashem/web build && pnpm --filter @rashem/admin build
       - run: npx playwright install --with-deps chromium
       - name: Start the stack
         run: |

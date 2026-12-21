@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import "@jafson/design-tokens/tokens.css";
+import "@rashem/design-tokens/tokens.css";
 import "./globals.css";
 import "./fx.css";
 import { Providers } from "@/components/Providers";

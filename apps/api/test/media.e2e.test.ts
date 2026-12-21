@@ -77,7 +77,7 @@ describe("with S3-compatible storage (R2, Supabase Storage, AWS)", () => {
     fake = createServer((req, res) => { const chunks: Buffer[] = []; req.on("data", (c) => chunks.push(c)); req.on("end", () => { const path = new URL(req.url!, "http://x").pathname; log.push({ method: req.method!, path, auth: String(req.headers.authorization ?? "") });
       if (req.method === "PUT") { store.set(path, Buffer.concat(chunks).length); res.writeHead(200); return res.end(); } if (req.method === "DELETE") { store.delete(path); res.writeHead(204); return res.end(); }
       if (req.method === "HEAD") { const n = store.get(path); res.writeHead(n ? 200 : 404, n ? { "content-length": String(n) } : {}); return res.end(); } res.writeHead(404); res.end(); }); });
-    await new Promise<void>((r) => fake.listen(0, r)); env({ MEDIA_S3_ENDPOINT: `http://127.0.0.1:${(fake.address() as AddressInfo).port}`, MEDIA_S3_BUCKET: "jafson", MEDIA_S3_REGION: "auto", MEDIA_S3_ACCESS_KEY: "AKTEST", MEDIA_S3_SECRET_KEY: "secret-test", MEDIA_PUBLIC_BASE: "https://media.example.com" });
+    await new Promise<void>((r) => fake.listen(0, r)); env({ MEDIA_S3_ENDPOINT: `http://127.0.0.1:${(fake.address() as AddressInfo).port}`, MEDIA_S3_BUCKET: "rashem", MEDIA_S3_REGION: "auto", MEDIA_S3_ACCESS_KEY: "AKTEST", MEDIA_S3_SECRET_KEY: "secret-test", MEDIA_PUBLIC_BASE: "https://media.example.com" });
   });
   afterAll(() => { fake.close(); for (const k of ["MEDIA_S3_ENDPOINT", "MEDIA_S3_BUCKET", "MEDIA_S3_ACCESS_KEY", "MEDIA_S3_SECRET_KEY", "MEDIA_PUBLIC_BASE"]) delete process.env[k]; });
   it("stores picture sizes in storage with signed requests and links straight to the public address", async () => {
@@ -92,7 +92,7 @@ describe("with S3-compatible storage (R2, Supabase Storage, AWS)", () => {
     const p = (await api().post("/v1/admin/media/presign").set(A).send({ mime: "video/mp4", bytes: 5_000_000 })).body.data; const u = new URL(p.uploadUrl);
     expect(p.key).toMatch(/^media\/videos\/[0-9a-f-]{36}\.mp4$/); expect(u.searchParams.get("X-Amz-Signature")).toMatch(/^[0-9a-f]{64}$/); expect(u.searchParams.get("X-Amz-Expires")).toBe("900"); expect(p.uploadUrl).not.toContain("secret-test");
     expect((await api().post("/v1/admin/media/complete").set(A).send({ key: p.key })).body.error.code).toBe("UPLOAD_MISSING"); // not uploaded yet
-    store.set(`/jafson/${p.key}`, 5_000_000); const done = await api().post("/v1/admin/media/complete").set(A).send({ key: p.key, alt: "Runway clip" }); expect(done.status).toBe(200); expect(done.body.data).toMatchObject({ kind: "VIDEO", bytes: 5_000_000, src: `https://media.example.com/${p.key}` });
+    store.set(`/rashem/${p.key}`, 5_000_000); const done = await api().post("/v1/admin/media/complete").set(A).send({ key: p.key, alt: "Runway clip" }); expect(done.status).toBe(200); expect(done.body.data).toMatchObject({ kind: "VIDEO", bytes: 5_000_000, src: `https://media.example.com/${p.key}` });
     expect((await api().post("/v1/admin/media/complete").set(A).send({ key: "media/../../etc/passwd" })).body.error.code).toBe("INVALID_KEY");
   });
 });

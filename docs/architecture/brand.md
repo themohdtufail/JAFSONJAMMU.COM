@@ -1,9 +1,9 @@
 # Brand kit in the system: RASHEM ROOH
 
-The shop, back-office, emails, invoices and labels carry the **RASHEM ROOH** identity (December 2026), replacing the earlier Jafson Jammu kit.
+The shop, back-office, emails, invoices and labels carry the **RASHEM ROOH** identity (December 2026), replacing the earlier RASHEM ROOH kit.
 Source: the "RASHEM Brand Guidelines" master deck (edition 02) and the "RASHEM ROOH Women brand book" (Claude artifacts owned by the project owner).
 Tokens, fonts and logo files live in `packages/design-tokens` (`tokens.css`, `tokens.json`, `fonts/`, `brand/`);
-`pnpm --filter @jafson/design-tokens sync` copies fonts and brand files into each app's `public/`.
+`pnpm --filter @rashem/design-tokens sync` copies fonts and brand files into each app's `public/`.
 
 ## Identity
 - Name **RASHEM ROOH** (RASHEM in English, روح in Urdu, "soul"), always together. Tagline **AN EXPRESSION OF YOU**, exact wording. Divisions WOMEN, MEN, KIDS.
@@ -30,9 +30,9 @@ Footer contact comes from the API (`STORE_PHONE`, `STORE_EMAIL`, `STORE_INSTAGRA
 
 ## Open items
 - **Contact details were not in the brand material.** The phone number carried over from the previous site is still the default; email, Instagram and store towns are empty until set. Confirm the phone, add the website address, CIN, GSTIN and address.
-- **Product brand names**: the new migration renames products whose brand is exactly "Jafson" to "RASHEM ROOH" and makes it the default for new products. Third-party brands the owner entered are untouched.
-- **Internal names are unchanged on purpose**: package scope `@jafson/*`, the `JAFSON_JAMMU_SHOWROOM` location code (Bill OS contract and live stock records), database names, Render service names and the `jafson*.chamerondigital.com` domains. Changing them is an infrastructure task that needs the owner's approval.
+- **Product brand names**: the new migration renames products whose brand is exactly "RASHEM ROOH" to "RASHEM ROOH" and makes it the default for new products. Third-party brands the owner entered are untouched.
+- **Internal names are unchanged on purpose**: package scope `@rashem/*`, the `JAFSON_JAMMU_SHOWROOM` location code (Bill OS contract and live stock records), database names, Render service names and the `jafson*.chamerondigital.com` domains. Changing them is an infrastructure task that needs the owner's approval.
 - **Content in the back-office** (banners, announcement, pages) that the owner already edited keeps the saved wording. Defaults for About, home banners and the "RASHEM ROOH" block were rewritten; the About text uses only facts from the brand book.
-- **Photography** is still stock imagery. Women's wine silk pattern and the stationery/packaging artwork live in the brand book, not in this repo; the old Jafson packaging templates were removed.
+- **Photography** is still stock imagery. Women's wine silk pattern and the stationery/packaging artwork live in the brand book, not in this repo; the old RASHEM ROOH packaging templates were removed.
 - **Dark theme** tokens exist; the apps ship the light theme only.
 - Invoices read **Order invoice** until `SELLER_GSTIN` is set. Hang tags still lack the Legal Metrology declarations (see the earlier note in `roadmap.md`).

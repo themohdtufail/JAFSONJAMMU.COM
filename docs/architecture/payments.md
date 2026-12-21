@@ -26,5 +26,5 @@ Refunds: back-office order page, "Refund online" (manager or owner). Full or par
 
 ## Not covered yet
 - **Not run against live Razorpay.** Tests use a faithful fake of its order and refund API plus signed webhooks; run the checklist in Test mode before relying on it.
-- Refunds on COD orders (recorded manually), disputes/chargebacks, settlement reconciliation against Razorpay's settlement reports (spec JAF-205). The in-system payment checks are in `pnpm --filter @jafson/api integrity`.
+- Refunds on COD orders (recorded manually), disputes/chargebacks, settlement reconciliation against Razorpay's settlement reports (spec JAF-205). The in-system payment checks are in `pnpm --filter @rashem/api integrity`.
 - `payment.authorized` (manual capture) is ignored on purpose; keep automatic capture on.
