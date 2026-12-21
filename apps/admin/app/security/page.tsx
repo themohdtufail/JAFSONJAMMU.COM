@@ -26,7 +26,7 @@ function ChangePassword() {
 export default function Security() {
   const { me, refreshMe, toast } = useAdmin(); const router = useRouter();
   const [setup, setSetup] = useState<{ secret: string; otpauthUrl: string; qr: string } | null>(null); const [code, setCode] = useState(""); const [busy, setBusy] = useState(false); const [err, setErr] = useState("");
-  useEffect(() => { document.title = "Security | Jafson Back-office"; }, []);
+  useEffect(() => { document.title = "Security | RASHEM ROOH Back-office"; }, []);
   const start = async () => { setBusy(true); setErr(""); try { const r = await adm<{ secret: string; otpauthUrl: string }>("/admin/auth/mfa/setup", { method: "POST" }); setSetup({ ...r, qr: await QRCode.toDataURL(r.otpauthUrl, { margin: 1, width: 220 }) }); } catch (e) { setErr(msg(e)); } finally { setBusy(false); } };
   const enable = async () => { setBusy(true); setErr(""); try { const r = await adm<{ token: string }>("/admin/auth/mfa/enable", { method: "POST", body: { code } }); setToken(r.token); await refreshMe(); toast("Two-step login is on"); setSetup(null); setCode(""); router.replace("/"); } catch (e) { setErr(msg(e)); } finally { setBusy(false); } };
   if (!me) return null;

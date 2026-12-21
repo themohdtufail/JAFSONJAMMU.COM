@@ -24,7 +24,7 @@ export function Header({ announcement }: { announcement: { text: string; href: s
       <header className="hdr">
         <div className="hdr-in wrap">
           <button className="burger" onClick={() => setMenu(!menu)} aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu}><i /><i /><i /></button>
-          <Link href="/" className="logo" aria-label="Jafson Jammu, home"><img src="/brand/logo-horizontal-charcoal.png" alt="Jafson" width={110} height={36} /></Link>
+          <Link href="/" className="logo" aria-label="RASHEM ROOH, home"><img src="/brand/logo-horizontal-midnight.svg" alt="RASHEM ROOH" width={139} height={36} /></Link>
           <nav className={`nav ${menu ? "open" : ""}`} aria-label="Primary">
             {links.map(([n, h]) => <Link key={n} href={h} className={on(h) ? "cur" : ""} aria-current={on(h) ? "page" : undefined}>{n}</Link>)}
             <div className="nav-extra"><Link href="/account">{user ? "My account" : "Sign in"}</Link><Link href="/wishlist">Wishlist{wishlist.length > 0 ? ` (${wishlist.length})` : ""}</Link><Link href="/collections/new-arrivals">New arrivals</Link><Link href="/track">Track my order</Link><Link href="/size-guide">Size guide</Link><Link href="/pages/contact">Contact</Link></div>

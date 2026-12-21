@@ -1,4 +1,6 @@
-# JAFSON JAMMU: engineering handoff
+# RASHEM ROOH commerce platform: engineering handoff
+
+The brand was JAFSON JAMMU until December 2026. Internal names (`@jafson/*` packages, `JAFSON_JAMMU_SHOWROOM`, Render service names, database names) were kept on purpose; see `docs/architecture/brand.md`.
 
 Read in this order: this file, `docs/architecture/spec.md` (the approved requirements baseline), `docs/architecture/roadmap.md` (phases, status, known defects), then the topic notes in `docs/architecture/`.
 

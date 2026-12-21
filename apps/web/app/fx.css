@@ -17,11 +17,11 @@
 .h3-float img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .h3-slide:not(:has(.h3-art)){grid-template-columns:minmax(0,1fr)}
 .h3-ctl{display:flex;align-items:center;justify-content:center;gap:var(--space-4);margin-top:var(--space-4)}
-.h3-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-strong,#d8d3cc);background:var(--surface,#fff);font-size:22px;line-height:1;transition:transform .15s,background .15s}
+.h3-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-strong,#cbb8dc);background:var(--surface,#fff);font-size:22px;line-height:1;transition:transform .15s,background .15s}
 .h3-btn:hover{transform:scale(1.08);background:var(--flame);color:#fff;border-color:var(--flame)}
 .h3-dots{display:flex;gap:8px;align-items:center}
-.h3-dots button{position:relative;width:10px;height:10px;min-width:10px;padding:0;border-radius:99px;background:#cfc9c1;overflow:hidden;transition:width .3s}
-.h3-dots button.on{width:34px;background:#e8e2da}
+.h3-dots button{position:relative;width:10px;height:10px;min-width:10px;padding:0;border-radius:99px;background:#cbb8dc;overflow:hidden;transition:width .3s}
+.h3-dots button.on{width:34px;background:#e4d6ec}
 .h3-dots i{position:absolute;inset:0;background:var(--flame);transform-origin:left;animation:h3fill linear forwards}
 .h3-dots button.on:not(:has(i)){background:var(--flame)}
 @keyframes h3fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -41,7 +41,7 @@
 .card-img img{transition:opacity .25s,transform .6s cubic-bezier(.2,.8,.2,1)}.card:hover .card-img .i1{transform:scale(1.04)}
 
 /* --- marquee --- */
-.marquee{overflow:hidden;background:var(--charcoal,#1f1c1a);color:#fff;margin-top:var(--space-8);border-block:1px solid rgba(255,255,255,.08)}
+.marquee{overflow:hidden;background:var(--ink-ground,#150619);color:#fff;margin-top:var(--space-8);border-block:1px solid rgba(255,255,255,.08)}
 .mq-track{display:flex;gap:var(--space-10,40px);width:max-content;padding:12px 0;animation:mq 38s linear infinite}
 .mq-track span{font:600 13px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .mq-track span::after{content:"✦";margin-left:var(--space-10,40px);color:var(--flame)}
@@ -57,7 +57,7 @@
 .g-count{position:absolute;right:10px;bottom:10px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;font-size:12px}
 
 /* --- loading skeleton --- */
-.skel{background:linear-gradient(100deg,#ece9e4 30%,#f6f3ee 50%,#ece9e4 70%);background-size:200% 100%;animation:shim 1.3s linear infinite;border-radius:var(--radius-md)}
+.skel{background:linear-gradient(100deg,#efe8f3 30%,#f8f3fa 50%,#efe8f3 70%);background-size:200% 100%;animation:shim 1.3s linear infinite;border-radius:var(--radius-md)}
 @keyframes shim{to{background-position:-200% 0}}
 
 /* --- off switch --- */
@@ -69,3 +69,5 @@
 /* neighbouring banners must never show outside the frame */
 .h3-stage{overflow:clip;border-radius:var(--radius-lg)}
 @media(max-width:760px){.h3-slide[data-pos="-1"],.h3-slide[data-pos="1"]{opacity:0}}
+
+.foot .foot-div{margin-top:var(--space-2);font:500 12px/16px var(--font-sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}

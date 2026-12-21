@@ -19,6 +19,6 @@ export function srcsetOf(m: Pic, widths = WIDTHS): string | undefined {
   return /^https:\/\/images\.unsplash\.com\//.test(m.src) ? widths.map((w) => `${sized(m.src, w)} ${w}w`).join(", ") : undefined;
 }
 /** Placeholder painted behind a loading picture: a tiny blurred copy when we have one, else the dominant colour. */
-export const placeholder = (m: Pick<Media, "blur" | "color">): { backgroundColor: string; backgroundImage?: string } => ({ backgroundColor: m.color ?? "#ece9e4", ...(m.blur ? { backgroundImage: `url(${m.blur})` } : {}) });
+export const placeholder = (m: Pick<Media, "blur" | "color">): { backgroundColor: string; backgroundImage?: string } => ({ backgroundColor: m.color ?? "#efe8f3", ...(m.blur ? { backgroundImage: `url(${m.blur})` } : {}) });
 /** Product pictures only (no videos), main picture first. Falls back to the plain image list for older data. */
 export const pictures = (p: { media?: Media[]; images: string[]; name: string }): Media[] => { const m = (p.media ?? []).filter((x) => x.kind === "IMAGE"); return m.length ? m : p.images.map((src) => ({ kind: "IMAGE" as const, alt: p.name, src, srcset: [], width: null, height: null, blur: null, color: null, poster: null })); };

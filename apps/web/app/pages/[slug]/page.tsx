@@ -16,7 +16,7 @@ async function load(slug: string): Promise<PageContent | null> {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const d = await load((await params).slug); return { title: d?.title ?? "Page", description: d?.intro }; }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const slug = (await params).slug; const [d, index] = await Promise.all([load(slug), getPagesIndex()]); if (!d) notFound();
-  return (<><section className="banner slim"><p className="eyebrow">JAFSON</p><h1>{d.title}</h1>{d.intro && <p className="lede">{d.intro}</p>}</section>
+  return (<><section className="banner slim"><p className="eyebrow">RASHEM ROOH</p><h1>{d.title}</h1>{d.intro && <p className="lede">{d.intro}</p>}</section>
     <article className="wrap prose">{d.sections.map((s) => <section key={s.heading}><h2>{s.heading}</h2>{s.body.split(/\n{2,}/).map((para, i) => <p key={i}>{para}</p>)}</section>)}
       <p className="legal-links">{index.map((x) => <Link key={x.slug} href={`/pages/${x.slug}`}>{x.title}</Link>)}</p></article></>);
 }

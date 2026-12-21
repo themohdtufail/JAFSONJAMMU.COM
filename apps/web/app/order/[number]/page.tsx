@@ -49,7 +49,7 @@ export default function OrderPage() {
           {o.status === "PENDING_PAYMENT" && <div className="callout"><div><b>{confirming ? "Confirming your payment" : "Complete your payment"}</b><span>{confirming ? "If money left your account, this page updates when the bank confirms it. Don't pay twice." : `We're holding your items for ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}.`}</span></div><button className="btn" disabled={busy || confirming} onClick={payNow}>Pay {inr(o.totals.totalPaise)}</button></div>}
           {["REFUND_PENDING", "REFUND_DUE"].includes(o.paymentStatus) && <div className="callout"><div><b>Refund in progress</b><span>Your refund goes back to your original payment method. Banks usually take 5 to 7 working days.</span></div></div>}
           {["REFUNDED", "PARTIALLY_REFUNDED"].includes(o.paymentStatus) && <div className="callout"><div><b>{o.paymentStatus === "REFUNDED" ? "Refunded" : "Partly refunded"}</b><span>Sent to your original payment method. Banks usually take 5 to 7 working days to show it.</span></div></div>}
-          {o.pickupCode && !o.cancelled && <div className="callout pick"><div><b>Pickup code</b><span>Show this code at the JAFSON showroom, Jammu.</span></div><code>{o.pickupCode}</code></div>}
+          {o.pickupCode && !o.cancelled && <div className="callout pick"><div><b>Pickup code</b><span>Show this code at the RASHEM ROOH showroom, Jammu.</span></div><code>{o.pickupCode}</code></div>}
           {!o.cancelled && <ol className="steps">
             <li className="done"><b>Order placed</b><span>{fmt(o.placedAt)}</span></li>
             {o.steps.map((s) => <li key={s.code} className={s.done ? "done" : ""}><b>{s.label}</b><span>{s.at ? fmt(s.at) : "Pending"}</span></li>)}

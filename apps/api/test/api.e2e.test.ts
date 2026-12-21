@@ -38,7 +38,7 @@ describe("catalogue", () => {
     expect(r.body.data.length).toBe(2); expect(r.body.data[0].variants[0]).toHaveProperty("stockStatus");
   });
   it("exposes store details (without inventing a GSTIN) and units left only when stock is genuinely low", async () => {
-    const st = (await api().get("/v1/store")).body.data; expect(st).toMatchObject({ name: "Jafson Jammu", legalName: "Chameron Industries Private Limited", gstin: null, phone: "+91 7006158072" }); expect(st.stores).toHaveLength(7);
+    const st = (await api().get("/v1/store")).body.data; expect(st).toMatchObject({ name: "RASHEM ROOH", legalName: "Chameron Industries Private Limited", gstin: null, phone: "+91 7006158072" }); expect(st.stores).toEqual([]); expect(st.email).toBeNull();
     await variant("JF012-CRE-4-5Y", 2);
     const p = (await api().get("/v1/products/boys-henley-tee")).body.data; expect(p).toHaveProperty("unitsLeft");
   });

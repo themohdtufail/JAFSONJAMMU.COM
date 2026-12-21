@@ -27,7 +27,7 @@ const seed: S[] = [
 
 import { suggestedRateBps } from "../src/gst/gst";
 async function main() {
-  const loc = await db.inventoryLocation.upsert({ where: { code: "JAFSON_JAMMU_SHOWROOM" }, update: {}, create: { code: "JAFSON_JAMMU_SHOWROOM", name: "JAFSON Jammu Showroom" } });
+  const loc = await db.inventoryLocation.upsert({ where: { code: "JAFSON_JAMMU_SHOWROOM" }, update: {}, create: { code: "JAFSON_JAMMU_SHOWROOM", name: "RASHEM ROOH Showroom" } });
   const cats = new Map<string, string>();
   // The demo catalogue (stock photos, invented stock) is for development. In production it is never loaded unless ALLOW_DEMO_CATALOGUE=1 is set on purpose,
   // so a leftover SEED_CATALOGUE=1 cannot put demo products in front of customers. SEED_CATALOGUE=0 always skips it.

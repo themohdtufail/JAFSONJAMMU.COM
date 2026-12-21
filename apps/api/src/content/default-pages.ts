@@ -1,11 +1,11 @@
 /** The pages as originally written. Used until someone edits a page in the back-office (then the saved version wins). Sections are [heading, text]. */
 export const pages: Record<string, { title: string; intro: string; sections: [string, string][] }> = {
-  about: { title: "About JAFSON", intro: "Clothing designed in Jammu, worn across India.", sections: [
-    ["Where we began", "JAFSON started as a single showroom in Jammu with one idea: well-cut clothes at honest prices. We still run that showroom, and every online order is packed from it."],
-    ["What we make", "Men's tailoring, everyday basics and kids' clothing in fabrics chosen for comfort and wear: combed cotton, French terry, cotton twill and soft knits."],
-    ["Who we are", "JAFSON JAMMU is a brand of Chameron Industries Pvt. Ltd."]] },
+  about: { title: "About RASHEM ROOH", intro: "An expression of you.", sections: [
+    ["The brand", "RASHEM ROOH is one premium fashion brand across Women, Men and Kids. It speaks softly, dresses deeply and lets the person wearing it lead."],
+    ["The name", "RASHEM is set in English. روح (ROOH) is Urdu for soul. Together they read as one name: the fabric and the soul inside it."],
+    ["Who we are", "RASHEM ROOH is a brand of Chameron Industries Private Limited."]] },
   contact: { title: "Contact us", intro: "We usually reply within one working day.", sections: [
-    ["Showroom", "JAFSON Showroom, Jammu, J&K, India. Open daily, 10 am to 9 pm."],
+    ["Showroom", "RASHEM ROOH Showroom, Jammu, J&K, India. Open daily, 10 am to 9 pm."],
     ["Help with an order", "Use Track order with your order number and mobile number, or Returns & exchange to start a return."],
     ["Email and phone", "Support contact details will be published here before launch."]] },
   faq: { title: "FAQs", intro: "Quick answers to common questions.", sections: [

@@ -28,8 +28,8 @@ export async function payWithRazorpay(s: PaySession, phone: string): Promise<Pay
   return new Promise<PayOutcome>((resolve) => {
     let handling = false;
     const rz = new window.Razorpay!({
-      key: s.keyId, amount: s.amountPaise, currency: s.currency, order_id: s.paymentRef, name: "Jafson Jammu", description: `Order ${s.orderNumber}`,
-      prefill: s.prefill, theme: { color: "#f1521d" }, retry: { enabled: true },
+      key: s.keyId, amount: s.amountPaise, currency: s.currency, order_id: s.paymentRef, name: "RASHEM ROOH", description: `Order ${s.orderNumber}`,
+      prefill: s.prefill, theme: { color: "#74318f" }, retry: { enabled: true },
       handler: async (r: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
         handling = true;
         try { await api("/payments/verify", { method: "POST", body: { orderNumber: s.orderNumber, phone, ...r } }); resolve("paid"); } catch { resolve("failed"); }

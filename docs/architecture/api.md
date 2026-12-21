@@ -1,4 +1,4 @@
-# JAFSON API (NestJS + PostgreSQL + Prisma)
+# RASHEM ROOH API (NestJS + PostgreSQL + Prisma)
 
 Run locally (needs Postgres; `DATABASE_URL` in `apps/api/.env`, see `.env.example`):
 

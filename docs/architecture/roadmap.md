@@ -112,3 +112,9 @@ Run it with the three apps up: `node tests/e2e/responsive.mjs [screenshot-dir]` 
 - Measured on slow 4G, phone, 4x CPU slowdown, local API (before to after): home LCP 11.6s to 5.7s and 2.4MB to 1.0MB; collection LCP 5.4s to 1.7s; product LCP 3.2s to 2.9s. CSP and smoke journeys pass.
 - Not done: service worker and offline page, `/search` route, a11y and responsive audits re-run on the new home, browser journey for admin upload to shop, `Drawers` thumbnails still use plain images, docs for object storage setup.
 - Deploy needed (owner approval): jafson-api (applies the additive media and CMS migration), jafson-web, jafson-admin.
+
+## Rebrand to RASHEM ROOH (Dec 2026)
+- Done in code: logos (SVG), tokens, fonts, hero and Kids styling, footer, titles, manifest, emails and SMS text, invoices, slips, hang tags, default pages and home content, authenticator label, new migration `20261221000001_rashem_rooh_brand` (default brand plus renaming products branded exactly "Jafson"). API tests 212 of 212 pass.
+- Needs owner approval to take effect: deploy of jafson-api (runs the migration, which updates demo product rows), jafson-web and jafson-admin.
+- Needs owner input: real contact details (email, Instagram, store towns, website address), domain and Render/Cloudflare names (`jafson*`), whether to rename internal identifiers, GSTIN/CIN.
+- Not re-run after the rebrand: browser audits (a11y, responsive, csp, smoke, perf).

@@ -21,7 +21,7 @@ describe("site content: banners, announcement and pages", () => {
   it("shows the original content until someone edits it, and the public endpoints are cacheable and need no sign-in", async () => {
     const h = await api().get("/v1/content/home"); expect(h.status).toBe(200); expect(h.headers["cache-control"]).toContain("stale-while-revalidate"); expect(h.body.data.hero.slides.map((s: any) => s.id)).toEqual(["menswear", "kidswear"]); expect(h.body.data.hero.slides[0].image).toBeNull();
     expect((await api().get("/v1/content/announcement")).body.data).toMatchObject({ active: true }); const idx = (await api().get("/v1/content/pages")).body.data; expect(idx.map((p: any) => p.slug)).toEqual(expect.arrayContaining(["about", "faq", "shipping", "returns", "privacy", "terms", "contact"]));
-    const about = (await api().get("/v1/content/pages/about")).body.data; expect(about.title).toBe("About JAFSON"); expect(about.sections[0]).toMatchObject({ heading: "Where we began" }); expect((await api().get("/v1/content/pages/nope")).status).toBe(404);
+    const about = (await api().get("/v1/content/pages/about")).body.data; expect(about.title).toBe("About RASHEM ROOH"); expect(about.sections[0]).toMatchObject({ heading: "The brand" }); expect((await api().get("/v1/content/pages/nope")).status).toBe(404);
   });
 
   it("a manager edits a banner; the shop sees it; history is kept; stale editors are stopped; undo works", async () => {
@@ -71,7 +71,7 @@ describe("site content: banners, announcement and pages", () => {
 });
 
 describe("product editing from the back-office", () => {
-  const mk = async (name: string, images = ["https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800"]) => (await api().post("/v1/admin/products").set(A).send({ name, brand: "Jafson", collection: "men", category: "Shirts", description: "A test product description.", fabric: "Cotton", fit: "Regular", pricePaise: 149900, images, colours: [{ name: "Navy", hex: "#1c2b4a" }], sizes: ["M", "L"], initialStock: 4, status: "DRAFT" })).body.data.slug as string;
+  const mk = async (name: string, images = ["https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800"]) => (await api().post("/v1/admin/products").set(A).send({ name, brand: "RASHEM ROOH", collection: "men", category: "Shirts", description: "A test product description.", fabric: "Cotton", fit: "Regular", pricePaise: 149900, images, colours: [{ name: "Navy", hex: "#1c2b4a" }], sizes: ["M", "L"], initialStock: 4, status: "DRAFT" })).body.data.slug as string;
   it("returns everything the editor needs, and edits wording, category and flags without changing the web address", async () => {
     const slug = await mk("Editable Test Shirt"); const p = (await api().get(`/v1/admin/products/${slug}`).set(A)).body.data;
     expect(p).toMatchObject({ slug, name: "Editable Test Shirt", status: "DRAFT", pricePaise: 149900, category: "Shirts" }); expect(p.variants.map((v: any) => [v.size, v.onHand, v.available])).toEqual([["M", 4, 4], ["L", 4, 4]]); expect(p.media[0].external).toBe(true); expect(p.categories).toContain("Shirts");

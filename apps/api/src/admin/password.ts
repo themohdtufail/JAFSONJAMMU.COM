@@ -21,7 +21,7 @@ export const needsRehash = (stored: string) => !isArgon(stored);
 let dummy: Promise<string> | null = null;
 export async function spendVerifyTime(pw: string) { dummy ??= hashPassword(randomBytes(8).toString("hex")); await verifyPassword(pw, await dummy); }
 
-const COMMON = ["password", "passw0rd", "123456789012", "qwertyuiopas", "letmein12345", "welcome12345", "administrator", "jafsonjammu", "chameron1234"];
+const COMMON = ["password", "passw0rd", "123456789012", "qwertyuiopas", "letmein12345", "welcome12345", "administrator", "jafsonjammu", "rashemrooh", "rashem1234567", "chameron1234"];
 /** The rules for any password a person chooses. Returns a plain-language problem, or null when it is acceptable. */
 export function passwordProblem(pw: string, email?: string): string | null {
   if (pw.length < 12) return "Use at least 12 characters.";

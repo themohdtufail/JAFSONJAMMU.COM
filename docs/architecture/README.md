@@ -1,4 +1,4 @@
-# JAFSON Commerce – architecture notes
+# RASHEM ROOH commerce: architecture notes (formerly JAFSON Commerce)
 
 Modular monolith (NestJS) over PostgreSQL; this repo currently holds **slice 1**:
 

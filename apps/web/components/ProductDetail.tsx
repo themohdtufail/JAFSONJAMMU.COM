@@ -33,8 +33,7 @@ export function ProductDetail({ p }: { p: Product }) {
   const label = !anyAvail ? "Out of stock" : !size ? "Select a size" : added ? "Added to bag" : "Add to bag";
   return (
     <div className={kids ? "kids-theme pdp-wrap" : "pdp-wrap"}>
-      {kids && <img className="kids-mark" src="/brand/kids-badge.png" alt="Jafson Kids" width={72} height={72} />}
-      <nav className="crumb wrap" aria-label="Breadcrumb"><Link href="/">Home</Link><i>/</i><Link href={`/collections/${p.collection}`}>{kids ? "Kids" : "Men"}</Link><i>/</i><span>{p.name}</span></nav>
+            <nav className="crumb wrap" aria-label="Breadcrumb"><Link href="/">Home</Link><i>/</i><Link href={`/collections/${p.collection}`}>{kids ? "Kids" : "Men"}</Link><i>/</i><span>{p.name}</span></nav>
       <div className="wrap pdp">
         <Gallery items={gallery} name={p.name} />
         <div className="info">

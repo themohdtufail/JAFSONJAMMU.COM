@@ -32,7 +32,6 @@ export function Hero({ slides }: { slides: Slide[] }) {
           <article key={s.id} className={`h3-slide hero-card ${s.theme === "kids" ? "kids" : s.theme === "men" ? "men" : "neutral"} ${active ? "is-active" : ""}`} data-pos={Math.abs(d) > 1 ? "far" : d} style={{ "--d": d } as React.CSSProperties}
             role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`} aria-hidden={!active} {...(!active ? { inert: true } : {})}>
             <div className={`pat ${PAT[s.theme]}`} aria-hidden />
-            {s.theme === "kids" && <img className="bear" src="/brand/kids-bear.png" alt="" width={96} height={96} />}
             <div className="hero-copy h3-copy">
               {s.eyebrow && <p className="eyebrow">{s.eyebrow}</p>}
               {k === 0 ? <h1>{s.headline}</h1> : <h2>{s.headline}</h2>}

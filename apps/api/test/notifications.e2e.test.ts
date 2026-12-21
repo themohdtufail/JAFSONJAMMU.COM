@@ -23,7 +23,7 @@ beforeAll(async () => {
     const u = new URL(req.url!, "http://x"); calls.push({ path: u.pathname, query: u.searchParams, headers: req.headers, body: raw ? JSON.parse(raw) : {} });
     if (failing) { res.writeHead(500); return res.end("provider down"); } res.writeHead(200, { "content-type": "application/json" }); res.end('{"type":"success"}'); }); });
   await new Promise<void>((r) => fake.listen(0, r)); const base = `http://127.0.0.1:${(fake.address() as AddressInfo).port}`;
-  env({ SMS_PROVIDER: "msg91", MSG91_AUTH_KEY: "auth-key-1", MSG91_API_BASE: base, MSG91_OTP_TEMPLATE_ID: "otp-tpl", MSG91_TEMPLATES: JSON.stringify({ ORDER_CONFIRMED: "tpl-confirmed", ORDER_DISPATCHED: "tpl-dispatched", ORDER_DELIVERED: "tpl-delivered", ORDER_CANCELLED: "tpl-cancelled" }), EMAIL_PROVIDER: "resend", RESEND_API_KEY: "re_key", RESEND_API_BASE: `${base}/resend`, EMAIL_FROM: "Jafson <orders@example.test>", PUBLIC_WEB_URL: "https://shop.example.test" });
+  env({ SMS_PROVIDER: "msg91", MSG91_AUTH_KEY: "auth-key-1", MSG91_API_BASE: base, MSG91_OTP_TEMPLATE_ID: "otp-tpl", MSG91_TEMPLATES: JSON.stringify({ ORDER_CONFIRMED: "tpl-confirmed", ORDER_DISPATCHED: "tpl-dispatched", ORDER_DELIVERED: "tpl-delivered", ORDER_CANCELLED: "tpl-cancelled" }), EMAIL_PROVIDER: "resend", RESEND_API_KEY: "re_key", RESEND_API_BASE: `${base}/resend`, EMAIL_FROM: "RASHEM ROOH <orders@example.test>", PUBLIC_WEB_URL: "https://shop.example.test" });
   const m = await Test.createTestingModule({ imports: [AppModule] }).compile(); app = m.createNestApplication({ rawBody: true }); configureApp(app); await app.init(); db = app.get(PrismaService); svc = app.get(NotificationsService);
 });
 afterAll(async () => { await app.close(); fake.close(); for (const [k, v] of Object.entries(saved)) v === undefined ? delete process.env[k] : (process.env[k] = v); });
@@ -50,7 +50,7 @@ describe("order notifications", () => {
     calls = []; failing = false; const o = await order("buyer@example.test"); await flushAll();
     const flow = calls.find((c) => c.path === "/api/v5/flow" && JSON.stringify(c.body).includes(o.n))!; expect(flow.headers.authkey).toBe("auth-key-1");
     expect(flow.body).toMatchObject({ template_id: "tpl-confirmed", recipients: [{ mobiles: `91${o.ph}`, order: o.n, name: "Asha" }] });
-    const mail = calls.find((c) => c.path === "/resend/emails" && JSON.stringify(c.body).includes(o.n))!; expect(mail.headers.authorization).toBe("Bearer re_key"); expect(mail.body).toMatchObject({ from: "Jafson <orders@example.test>", to: ["buyer@example.test"] }); expect(mail.body.subject).toContain(o.n);
+    const mail = calls.find((c) => c.path === "/resend/emails" && JSON.stringify(c.body).includes(o.n))!; expect(mail.headers.authorization).toBe("Bearer re_key"); expect(mail.body).toMatchObject({ from: "RASHEM ROOH <orders@example.test>", to: ["buyer@example.test"] }); expect(mail.body.subject).toContain(o.n);
     const n = calls.length; await flushAll(); expect(calls.length).toBe(n); expect((await rowsFor(o.n)).every((r) => r.status === "SENT" && r.sentAt)).toBe(true);
   });
   it("retries with backoff when the provider is down, gives up visibly after repeated failures, and a manager can requeue", async () => {

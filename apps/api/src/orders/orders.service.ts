@@ -35,7 +35,7 @@ const PATH: Record<string, [string, string][]> = {
   LOCAL: [["CONFIRMED", "Order confirmed"], ["PICKING", "Being picked"], ["PACKED", "Packed"], ["DISPATCHED", "Out for delivery"], ["DELIVERED", "Delivered"]],
   PICKUP: [["CONFIRMED", "Order confirmed"], ["READY_FOR_PICKUP", "Ready for pickup"], ["COLLECTED", "Collected"]],
 };
-const SHOWROOM_ADDRESS = { line1: "JAFSON Showroom", city: "Jammu", state: "Jammu & Kashmir", postalCode: "180001" };
+const SHOWROOM_ADDRESS = { line1: "RASHEM ROOH Showroom", city: "Jammu", state: "Jammu & Kashmir", postalCode: "180001" };
 
 type OrderFull = Prisma.OrderGetPayload<{ include: { items: true; history: true } }>;
 

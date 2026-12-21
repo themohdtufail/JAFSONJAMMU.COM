@@ -21,7 +21,7 @@ export function verifyTotp(secretB32: string, code: string, ms = Date.now()): nu
   return null;
 }
 export const newSecret = () => base32Encode(randomBytes(20));
-export const otpauthUrl = (email: string, secret: string) => `otpauth://totp/${encodeURIComponent(`Jafson Back-office:${email}`)}?secret=${secret}&issuer=${encodeURIComponent("Jafson Back-office")}&algorithm=SHA1&digits=6&period=30`;
+export const otpauthUrl = (email: string, secret: string) => `otpauth://totp/${encodeURIComponent(`RASHEM ROOH Back-office:${email}`)}?secret=${secret}&issuer=${encodeURIComponent("RASHEM ROOH Back-office")}&algorithm=SHA1&digits=6&period=30`;
 
 // The shared secret is stored encrypted (AES-256-GCM) so a database leak alone doesn't hand out second factors.
 const key = () => createHash("sha256").update(cfg().mfaKey || `${cfg().jwtSecret}:mfa`).digest();

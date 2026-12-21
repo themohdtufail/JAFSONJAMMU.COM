@@ -18,7 +18,7 @@ export default function Login() {
     } catch (x) { setErr(msg(x)); setBusy(false); if (challenge && /expired/i.test(msg(x))) { setChallenge(""); setCode(""); } }
   };
   return (<div className="login"><form className="login-card" onSubmit={go}>
-    <div className="brand"><img src="/brand/logo-horizontal-charcoal.png" alt="Jafson" width={150} height={49} /><small>Back-office</small></div><h1>{challenge ? "Enter your code" : "Staff sign in"}</h1>
+    <div className="brand"><img src="/brand/logo-horizontal-midnight.svg" alt="RASHEM ROOH" width={190} height={49} /><small>Back-office</small></div><h1>{challenge ? "Enter your code" : "Staff sign in"}</h1>
     {challenge ? <div className="fields" style={{ gridTemplateColumns: "1fr" }}>
       <label>6-digit code from your authenticator app<input value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" placeholder="123456" autoFocus /></label></div>
     : <div className="fields" style={{ gridTemplateColumns: "1fr" }}>

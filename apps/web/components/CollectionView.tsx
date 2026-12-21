@@ -28,8 +28,8 @@ export function CollectionView({ title, blurb, items, failed, kids }: { title: s
     <div className={kids ? "kids-theme" : ""}>
       <section className={`banner ${kids ? "kids-banner" : ""}`}>
         <div className="wrap banner-in">
-          {kids && <img className="kids-logo" src="/brand/kids-badge.png" alt="Jafson Kids" width={120} height={120} />}
-          <div><p className="eyebrow">{kids ? "Jafson Kids" : "Collection"}</p><h1>{title}</h1><p className="lede">{blurb}</p></div>
+          {kids && <img className="kids-logo" src="/brand/division-kids.svg" alt="RASHEM ROOH Kids" width={150} height={108} />}
+          <div><p className="eyebrow">{kids ? "RASHEM ROOH Kids" : "Collection"}</p><h1>{title}</h1><p className="lede">{blurb}</p></div>
         </div>
       </section>
       <div className="bar-row"><div className="wrap bar-in">

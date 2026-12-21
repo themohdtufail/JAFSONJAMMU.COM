@@ -1,31 +1,38 @@
-# Brand kit in the system
+# Brand kit in the system: RASHEM ROOH
 
-Source: the Jafson Jammu brand kit (design-system artifact). Tokens, fonts and logo files live in `packages/design-tokens`
-(`tokens.css`, `tokens.json`, `fonts/`, `brand/`); `pnpm --filter @jafson/design-tokens sync` copies fonts and brand files into each app's `public/`.
+The shop, back-office, emails, invoices and labels carry the **RASHEM ROOH** identity (December 2026), replacing the earlier Jafson Jammu kit.
+Source: the "RASHEM Brand Guidelines" master deck (edition 02) and the "RASHEM ROOH Women brand book" (Claude artifacts owned by the project owner).
+Tokens, fonts and logo files live in `packages/design-tokens` (`tokens.css`, `tokens.json`, `fonts/`, `brand/`);
+`pnpm --filter @jafson/design-tokens sync` copies fonts and brand files into each app's `public/`.
 
-Applied: flame/charcoal/ink on white and mist; Montserrat everywhere, Fredoka only in the Kids section (cream, tangerine, `radius-xl`, age chips "4-5 yrs");
-pill buttons with ink text on flame (one flame action per section); the doodle pattern on one area per screen and faded out before copy and buttons;
-announcement bar (one message, dismissible), white header with the horizontal logo, 2px flame underline on the current section, search field, bag;
-product cards with brand name, 4:5 photo, price row, sizes; size chips (selected = ink, unavailable = dashed and struck through); 150-200ms motion, no marquees or autoplay;
-sentence-case plain copy; footer with stores, contact, follow and the Chameron legal line. Admin uses the same tokens, fonts and logo.
+## Identity
+- Name **RASHEM ROOH** (RASHEM in English, روح in Urdu, "soul"), always together. Tagline **AN EXPRESSION OF YOU**, exact wording. Divisions WOMEN, MEN, KIDS.
+- Parent line: "RASHEM ROOH is a brand of Chameron Industries Private Limited." Do not add ® until registration is granted.
+- Logo files (vector SVG, traced from the master artwork): `logo-horizontal-midnight.svg` (light grounds, headers, invoices), `logo-horizontal-metallic.svg` (dark grounds, footer, sidebar),
+  `logo-stacked-*.svg`, `logo-master.svg` (share image), `wordmark-metallic.svg`, `mark-metallic.svg` / `mark-midnight.svg` (R monogram, labels, favicon), `division-women|men|kids.svg`.
+  PNG icons (`favicon-32`, `apple-touch-icon`, `icon-192`, `icon-512`, `icon-maskable-512`) and `share.png` (1200 x 630) are rendered from the monogram and master logo.
+- Minimum sizes from the book: horizontal logo 240 px wide on screen, monogram 32 px.
 
-Not applied / open items
-- **Dark theme** tokens exist in the kit; the apps ship the light theme only.
-- **"Brands" content**: products now carry a `brand` field (default "Jafson"). Enter the real brand on each product in the back-office; third-party brand names must be real and permitted.
-- **Chameron Stores lockup** next to the footer legal line comes from the Chameron Industries kit, which was not provided. The legal line is in place without the lockup.
-- **Photography** is still stock lifestyle imagery. The kit asks for plain-background product shots at 4:5, 2000px, same light across a collection.
-- **Logo files are PNG**; the kit recommends a vector redraw for the header and any large print. Kids logo raster is 1,200px.
-- **Descriptor "Surplus goods"**: web uses descriptor-free logos until the owner confirms.
-- Store line "Brands you know. Prices that make sense." is a proposal and is not used on the site. Confirm the website address and add CIN and GSTIN to the footer line once issued.
+## Colour (master purple world)
+Midnight `#150619`, Plum `#2B0E38`, Amethyst `#4A1C63`, Violet `#74318F`, Orchid `#C8A6DF`, Pearl `#EADCF2`, Ivory `#F8F3FA`. Kids uses Pearl `#F6F1F4`, Lilac `#CBB8DC`, Dusk `#5E4A78`.
+Women's wine world and Men's noir world exist for division labels and packaging only; the shop is the master brand.
+**Token names are unchanged** from the first kit so every screen follows the new palette: `--flame` is now violet (action colour, white text, 8.1:1), `--charcoal` plum, `--ink-ground` midnight,
+`--gold` orchid, `--tangerine`/`--cream` the Kids lilac and pearl (Kids text stays ink, never white). Rename them if a later pass touches every stylesheet.
 
-## Components pass (kit "Components" section)
-Brought in line with the kit's component previews and READMEs:
-- **Badges**: New (ink), `Sale N% off`, Bestseller (gold), `Only N left` (flame-tint), at most two, shown only when true (low stock uses real units left, only when 12 or fewer remain across sizes). Attribute pills (fit, fabric) sit under the product title.
-- **Button**: "Add to bag" (flame) beside a dark "Buy now" (adds the item and goes to checkout), outline "Add to wishlist". Disabled buttons say why ("Select a size", "Out of stock").
-- **Logo**: header logo is 40px high (122px wide) so it never drops below the kit's 120px minimum for the horizontal logo.
-- **Kids**: the Kids badge tops kidswear collection and product pages.
-- **Invoice / packing slip**: white page, charcoal horizontal logo top-left, 2px flame rule, tabular figures, Chameron legal line. Customer invoice at `/order/<number>/invoice` (print or save as PDF). It reads **Order invoice** until `SELLER_GSTIN` is set; it only becomes **Tax invoice** once a GSTIN is configured. Nothing is invented. Admin packing slip uses the same layout.
-- **Hang tags**: Back-office > Products > Hang tags. 55 x 90 mm, front white logo on charcoal (no pattern), back with brand, product, size, colour, MRP, price, a real Code 128 barcode of the SKU (verified to scan), "Jafson Jammu". Printing gives one side per page. **The layout does not include the garment labelling declarations** (manufacturer or packer, country of origin, month and year of manufacture, net quantity): confirm and add them before printing.
-- **Packaging and social**: templates in `packages/design-tokens/applications/` (delivery bag, mailer box lid, Kids sticker, 1:1 and story posts). Render with `pnpm --filter @jafson/design-tokens render <out-dir>`. The pattern fades out around logos and headlines, which the kit's own samples don't do but its rules require.
+## Type
+Noto Serif Display (headlines and names, light to regular, italic for quiet statements), Montserrat (body, labels, tagline in tracked capitals), Noto Nastaliq Urdu only inside the logo (outlined in the SVGs, so no font file is shipped).
+Self-hosted woff2 files in `packages/design-tokens/fonts` (Noto Serif Display is a variable font, 300 to 600). The Fredoka Kids face was dropped: the guidelines forbid cartoon styling for Kids.
 
-Still open: Chameron Stores lockup file (from the Chameron kit), GSTIN/CIN/address for invoices (`SELLER_*` in `apps/api/.env.example`), vector logo for large print, real product photography.
+## Applied
+Midnight hero banners with orchid glow instead of the doodle pattern, serif headlines, violet buttons with white text, orchid badges, pearl Kids sections with lilac controls (no bear mascot or Kids badge, per the guidelines),
+midnight footer with the metallic logo and "Women · Men · Kids", RASHEM ROOH in page titles, manifest, checkout, emails and SMS text, invoices, packing slips, hang tags and the authenticator label.
+Footer contact comes from the API (`STORE_PHONE`, `STORE_EMAIL`, `STORE_INSTAGRAM`, `STORE_TOWNS` host settings); anything unset is simply not shown.
+
+## Open items
+- **Contact details were not in the brand material.** The phone number carried over from the previous site is still the default; email, Instagram and store towns are empty until set. Confirm the phone, add the website address, CIN, GSTIN and address.
+- **Product brand names**: the new migration renames products whose brand is exactly "Jafson" to "RASHEM ROOH" and makes it the default for new products. Third-party brands the owner entered are untouched.
+- **Internal names are unchanged on purpose**: package scope `@jafson/*`, the `JAFSON_JAMMU_SHOWROOM` location code (Bill OS contract and live stock records), database names, Render service names and the `jafson*.chamerondigital.com` domains. Changing them is an infrastructure task that needs the owner's approval.
+- **Content in the back-office** (banners, announcement, pages) that the owner already edited keeps the saved wording. Defaults for About, home banners and the "RASHEM ROOH" block were rewritten; the About text uses only facts from the brand book.
+- **Photography** is still stock imagery. Women's wine silk pattern and the stationery/packaging artwork live in the brand book, not in this repo; the old Jafson packaging templates were removed.
+- **Dark theme** tokens exist; the apps ship the light theme only.
+- Invoices read **Order invoice** until `SELLER_GSTIN` is set. Hang tags still lack the Legal Metrology declarations (see the earlier note in `roadmap.md`).

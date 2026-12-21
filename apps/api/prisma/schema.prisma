@@ -1,4 +1,4 @@
-// JAFSON Commerce schema. Money is integer paise. Timestamps are UTC.
+// RASHEM ROOH commerce schema. Money is integer paise. Timestamps are UTC.
 // DB-level invariants Prisma cannot express live in SQL migrations under prisma/migrations (see 20261114000002_integrity_rules).
 generator client {
   provider = "prisma-client-js"
@@ -76,7 +76,7 @@ model Product {
   id          String           @id @default(uuid()) @db.Uuid
   slug        String           @unique
   name        String
-  brand       String           @default("Jafson")
+  brand       String           @default("RASHEM ROOH")
   description String
   collection  String
   categoryId  String           @db.Uuid

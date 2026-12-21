@@ -8,7 +8,7 @@ import { useLoad } from "@/components/Shell";
 
 interface Tag { name: string; brand: string; fabric: string; fit: string; variants: { sku: string; colour: string; size: string; pricePaise: number; mrpPaise: number }[] }
 
-/** Hang tags to the brand kit: 55 x 90 mm. Front is the white logo on charcoal with no pattern; back carries brand, product, size, colour, MRP, price, barcode and "Jafson Jammu" at 7pt. */
+/** Hang tags to the brand kit: 55 x 90 mm. Front is the metallic logo on midnight with no pattern; back carries brand, product, size, colour, MRP, price, barcode and "Jafson Jammu" at 7pt. */
 export default function Tags() {
   const { slug } = useParams<{ slug: string }>(); const { data, err } = useLoad(() => adm<Tag>(`/admin/products/${slug}/tags`), [slug]);
   const [copies, setCopies] = useState<Record<string, number>>({}); const [off, setOff] = useState<Record<string, boolean>>({});
@@ -27,10 +27,10 @@ export default function Tags() {
       </div>
       <div className="tag-sheet">{list.slice(0, 200).map((v) => (
         <div className="tag-pair" key={v.key}>
-          <div className="tag front"><span className="hole" /><img src="/brand/mark-white.png" alt="" className="m" /><img src="/brand/wordmark-white.png" alt="Jafson" className="w" /></div>
+          <div className="tag front"><span className="hole" /><img src="/brand/mark-metallic.svg" alt="" className="m" /><img src="/brand/wordmark-metallic.svg" alt="RASHEM ROOH" className="w" /></div>
           <div className="tag back"><span className="hole" />
             <span className="brandname">{data.brand}</span><b className="nm">{data.name}</b><span className="at">Size {v.size} · Colour {v.colour}</span>
-            <div className="pr">{v.mrpPaise > v.pricePaise && <s>MRP {inr(v.mrpPaise)}</s>}{v.mrpPaise === v.pricePaise && <span className="mrp">MRP incl. all taxes</span>}<div className="sell">{inr(v.pricePaise)}</div><Barcode value={v.sku} /><span className="sku">{v.sku}</span><span className="jj">Jafson Jammu</span></div></div>
+            <div className="pr">{v.mrpPaise > v.pricePaise && <s>MRP {inr(v.mrpPaise)}</s>}{v.mrpPaise === v.pricePaise && <span className="mrp">MRP incl. all taxes</span>}<div className="sell">{inr(v.pricePaise)}</div><Barcode value={v.sku} /><span className="sku">{v.sku}</span><span className="jj">RASHEM ROOH</span></div></div>
         </div>))}</div>
       {list.length > 200 && <p className="noprint hint">Showing the first 200 tags in the preview. All {list.length} will print.</p>}
     </div>
