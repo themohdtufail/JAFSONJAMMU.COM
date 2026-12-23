@@ -86,3 +86,61 @@
 .cat .cat-img{position:relative}.cat.is-soon .cat-img{background:linear-gradient(135deg,var(--charcoal),var(--ink-ground))}.cat.is-soon.kids .cat-img{background:linear-gradient(135deg,#f6f1f4,#cbb8dc)}
 .cat.is-soon .cat-img::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 20%,rgba(200,166,223,.28),transparent 65%)}
 .cat.is-soon .cat-img img{opacity:.35;filter:saturate(.3)}
+
+/* ===== RASHEM ROOH motion: silk, depth and scroll reveals. Quiet by design (guidelines: rich and controlled, never loud). ===== */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+/* progress line */
+.sprog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,var(--flame),var(--gold));z-index:60;pointer-events:none}
+.no-fx .sprog{display:none}
+
+/* hero: the silk drifts slowly behind the copy, the monogram floats in 3D */
+.hero-card .silk{z-index:0;position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;pointer-events:none;opacity:.5;mix-blend-mode:screen;animation:silkdrift 42s ease-in-out infinite alternate;will-change:transform}
+.hero-card.kids .silk{opacity:.8;mix-blend-mode:multiply}
+.hero-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(21,6,25,.82) 0%,rgba(21,6,25,.55) 38%,rgba(21,6,25,0) 70%)}
+.hero-card.kids::before{background:linear-gradient(90deg,rgba(246,241,244,.9) 0%,rgba(246,241,244,.55) 38%,rgba(246,241,244,0) 70%)}
+.hero-card .hero-copy{z-index:2}
+@keyframes silkdrift{0%{transform:translate3d(-2%,-1%,0) scale(1.02) rotate(0deg)}100%{transform:translate3d(3%,2%,0) scale(1.12) rotate(2.5deg)}}
+.h3-art.mono{display:grid;place-items:center;perspective:900px}
+.h3-mono{width:min(86%,400px);height:auto;filter:drop-shadow(0 28px 40px rgba(0,0,0,.45));animation:monoturn 9s ease-in-out infinite alternate;transform:translate3d(calc(var(--px,0)*16px),calc(var(--py,0)*10px),60px)}
+.hero-card.kids .h3-mono{filter:drop-shadow(0 24px 30px rgba(74,28,99,.25))}
+@keyframes monoturn{0%{rotate:y -16deg;translate:0 4px}100%{rotate:y 16deg;translate:0 -14px}}
+
+/* statement: words light up as it scrolls into view */
+.statement{padding-block:clamp(72px,12vw,160px);text-align:center}
+.statement .words{font:italic 300 clamp(40px,7vw,104px)/1.06 var(--font-serif);color:var(--ink);letter-spacing:-.01em;margin:0 auto;max-width:14ch}
+.statement .words span{opacity:clamp(.16,calc(var(--wp,1)*var(--n)*1.25 - var(--i) + .3),1);transition:opacity .25s}
+.no-fx .statement .words span{opacity:1}
+.statement-sub{margin:var(--space-6) auto 0;max-width:46ch;font-size:18px;line-height:28px;color:var(--text-muted)}
+
+/* three colour worlds */
+.worlds-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6)}
+.world-card{border-radius:var(--radius-lg);overflow:hidden;min-height:480px;background:var(--ink-ground);box-shadow:var(--shadow-card)}
+.world-card.men{background:#0d0a0f}.world-card.kids{background:var(--cream)}.world-card.women{background:#310f24}
+.world-in{position:relative;z-index:1;display:grid;align-content:end;justify-items:start;gap:var(--space-3);min-height:480px;padding:var(--space-8);color:#fff;isolation:isolate}
+.world-card.kids .world-in{color:var(--ink)}
+.world-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.55;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.world-card.women .world-bg{opacity:.9}.world-bg.kidsbg{opacity:.85}
+.world-card:hover .world-bg{transform:scale(1.08)}
+.world-card::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(0deg,rgba(21,6,25,.7),rgba(21,6,25,0) 55%)}.world-card.kids::after{background:linear-gradient(0deg,rgba(246,241,244,.8),rgba(246,241,244,0) 55%)}
+.world-in>*{position:relative;z-index:2}.world-in>.world-bg{position:absolute;z-index:-1}.world-in>.world-badge{position:absolute}
+.world-logo{width:min(260px,70%);height:auto;margin-bottom:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.world-card:hover .world-logo{transform:translateY(-6px) scale(1.04)}
+.world-line{font:italic 300 24px/30px var(--font-serif)}
+.world-cta{font:600 13px/16px var(--font-sans);letter-spacing:.14em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center}.world-cta i{font-style:normal;transition:transform .3s}.world-card:hover .world-cta i{transform:translateX(6px)}
+.world-badge{position:absolute!important;top:var(--space-6);right:var(--space-6);padding:6px 12px;border-radius:var(--radius-pill);background:rgba(246,241,244,.14);backdrop-filter:blur(6px);border:1px solid rgba(246,241,244,.35);font:600 11px/14px var(--font-sans);letter-spacing:.18em;text-transform:uppercase}
+.world-card.kids .world-badge{background:rgba(21,6,25,.08);border-color:rgba(21,6,25,.25)}
+
+/* the RASHEM world: brand pictures drifting at different speeds */
+.bworld-lede{max-width:58ch;color:var(--text-muted);margin-top:var(--space-3)}
+.bworld-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-6);margin-top:var(--space-8)}
+.bw{margin:0;grid-column:span 2;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.bw.big{grid-column:span 4;grid-row:span 2}
+.bw picture,.bw img{display:block;width:100%;height:auto;border-radius:var(--radius-md);aspect-ratio:8/5;object-fit:cover;background:#efe8f3;box-shadow:var(--shadow-card);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.bw:hover img{transform:scale(1.025)}
+.bw figcaption{margin-top:var(--space-2);font:500 12px/16px var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.no-fx .bw{transform:none}
+
+@media(max-width:900px){.worlds-grid{grid-template-columns:1fr}.world-card,.world-in{min-height:360px}.bworld-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}.bw.big{grid-column:span 2;grid-row:auto}.bw:not(.big){grid-column:span 1}.statement .words{max-width:12ch}}
+@media(prefers-reduced-motion:reduce){.hero-card .silk,.h3-mono,.world-bg,.world-logo,.bw img{animation:none!important;transition:none!important}.statement .words span{opacity:1!important}.bw{transform:none!important}}

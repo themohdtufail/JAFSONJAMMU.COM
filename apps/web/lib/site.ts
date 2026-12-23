@@ -11,6 +11,7 @@ export interface Announcement { active: boolean; text: string; href: string }
 export interface PageContent { slug: string; title: string; intro: string; sections: { heading: string; body: string }[] }
 
 const FALLBACK_HOME: HomeContent = {
+  comingSoon: { men: { active: true, message: "Confident, refined and strong." }, kids: { active: true, message: "Elegant, approachable pieces for growing up." } },
   hero: { slides: [
     { id: "menswear", theme: "men", eyebrow: "Men · Coming soon", headline: "RASHEM ROOH Men", text: "Confident, refined and strong. Arriving soon.", ctaLabel: "See what is coming", ctaHref: "/collections/men", image: null },
     { id: "kidswear", theme: "kids", eyebrow: "Kids · Coming soon", headline: "RASHEM ROOH Kids", text: "Elegant, approachable pieces for growing up. Arriving soon.", ctaLabel: "See what is coming", ctaHref: "/collections/kids", image: null },

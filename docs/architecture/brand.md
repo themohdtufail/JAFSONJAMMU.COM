@@ -44,3 +44,8 @@ Men and Kids are not on sale yet. While a section is "coming soon":
 - The home banners and category tiles say Coming soon.
 - **Switching on**: Back-office > Shop content > Home sections > Coming soon, untick Men or Kids and save. The first default comes from the `COMING_SOON_COLLECTIONS` host setting (men,kids); a saved back-office setting wins over it.
 - Nothing else is on sale until a Women collection exists: the catalogue only has `men` and `kids` collections today.
+
+## Motion and brand pictures (Dec 2026)
+- **Pictures** in `apps/web/public/world/` (webp, 640 and full widths, 5 to 37 kB each) come from the RASHEM ROOH Women brand book: the silk wave textures (wine and ivory), the gift box, hang tags, shopping bag, labels, mailer and storefront mockups. They are brand design pictures, not product photos. Product photography is still needed.
+- **Home page**: silk drifting behind the banners with the metallic R floating in 3D, a word-by-word "An expression of you." statement, three colour-world cards (Women wine, Men noir, Kids pearl) with tilt, a brand-world picture gallery drifting at different speeds, a thin scroll progress line and cross-page fades (View Transitions).
+- **Rules**: one small scroll listener (`components/ScrollFX.tsx`) writes CSS variables only; nothing animates for reduced motion, data saver or 2G (`lib/fx.ts`), and the text is always readable without it. First load of the home page is about 225 kB.

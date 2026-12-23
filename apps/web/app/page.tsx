@@ -7,6 +7,10 @@ import { Reveal } from "@/components/Reveal";
 import { Hero } from "@/components/Hero";
 import { Pic } from "@/components/Pic";
 import { Tilt } from "@/components/Tilt";
+import { Statement } from "@/components/Statement";
+import { Worlds } from "@/components/Worlds";
+import { BrandWorld } from "@/components/BrandWorld";
+import { ScrollFX } from "@/components/ScrollFX";
 
 export const revalidate = 60;
 const img = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=640`;
@@ -22,15 +26,20 @@ export default async function Home() {
   const MARQUEE = [...(isSoon("men") || isSoon("kids") ? [`${[isSoon("men") && "Men", isSoon("kids") && "Kids"].filter(Boolean).join(" and ")} coming soon`] : []), ...BASE];
   return (
     <>
+      <ScrollFX />
       <Hero slides={slides} />
       <div className="marquee" aria-hidden><div className="mq-track">{[...MARQUEE, ...MARQUEE, ...MARQUEE, ...MARQUEE].map((t, i) => <span key={i}>{t}</span>)}</div></div>
+
+      <Statement text="An expression of you." sub="One premium fashion brand across Women, Men and Kids. Made to be worn your way." />
+      <Worlds soon={{ men: isSoon("men"), kids: isSoon("kids") }} />
+      <BrandWorld />
 
       {newArrivals.active && fresh.length > 0 && <section className="section wrap">
         <Reveal><div className="sec-head"><div><p className="eyebrow">{newArrivals.eyebrow}</p><h2>{newArrivals.title}</h2></div><Link href="/collections/new-arrivals" className="ulink">View all</Link></div></Reveal>
         <div className="hscroll">{fresh.map((p, i) => <div className="hs" key={p.slug}><ProductCard p={p} priority={i < 2} /></div>)}</div>
       </section>}
 
-      {cats.active && cats.items.length > 0 && <section className="section wrap">
+      {cats.active && cats.items.length > 0 && !cats.items.every((t) => isSoon(t.collection)) && <section className="section wrap">
         <Reveal><div className="sec-head"><div><p className="eyebrow">{cats.eyebrow}</p><h2>{cats.title}</h2></div></div></Reveal>
         <div className="catgrid">
           {cats.items.map((t) => (

@@ -31,13 +31,14 @@ export function Hero({ slides }: { slides: Slide[] }) {
         {slides.map((s, k) => { const d = off(k), active = d === 0; return (
           <article key={s.id} className={`h3-slide hero-card ${s.theme === "kids" ? "kids" : s.theme === "men" ? "men" : "neutral"} ${active ? "is-active" : ""}`} data-pos={Math.abs(d) > 1 ? "far" : d} style={{ "--d": d } as React.CSSProperties}
             role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`} aria-hidden={!active} {...(!active ? { inert: true } : {})}>
-            <div className={`pat ${PAT[s.theme]}`} aria-hidden />
+            <div className={`pat ${PAT[s.theme]}`} aria-hidden /><img className="silk" src={s.theme === "kids" ? "/world/silk-ivory.webp" : "/world/silk-wine.webp"} alt="" aria-hidden width={1200} height={1200} loading={k === 0 ? "eager" : "lazy"} decoding="async" fetchPriority={k === 0 ? "high" : "low"} />
             <div className="hero-copy h3-copy">
               {s.eyebrow && <p className="eyebrow">{s.eyebrow}</p>}
               {k === 0 ? <h1>{s.headline}</h1> : <h2>{s.headline}</h2>}
               {s.text && <p className="support">{s.text}</p>}
               {s.ctaLabel && s.ctaHref && <Link href={s.ctaHref} className={`btn ${s.theme === "kids" ? "kids" : s.theme === "men" ? "dark" : "primary"}`}>{s.ctaLabel}</Link>}
             </div>
+            {!s.image && <div className="h3-art mono" aria-hidden><img className="h3-mono" src={s.theme === "kids" ? "/brand/mark-midnight.svg" : "/brand/mark-metallic.svg"} alt="" width={571} height={461} /></div>}
             {s.image && <div className="h3-art" aria-hidden={!s.image.alt}><span className="h3-float"><Pic m={s.image} alt={s.image.alt} sizes="(min-width:1000px) 38vw, 90vw" priority={k === 0} ratio="4 / 5" w={960} /></span></div>}
           </article>); })}
       </div>
