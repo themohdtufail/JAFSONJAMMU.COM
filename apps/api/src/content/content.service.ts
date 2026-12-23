@@ -5,6 +5,7 @@ import { PrismaService } from "../common/prisma.service";
 import { AppError } from "../common/http";
 import { MediaService } from "../media/media.service";
 import { KEYS, type ContentKey, type Home } from "./schemas";
+import { cfg } from "../common/config";
 import { defaultAnnouncement, defaultHome, defaultPages } from "./defaults";
 
 const DEFAULTS: Record<ContentKey, () => unknown> = { home: defaultHome, announcement: defaultAnnouncement, pages: defaultPages };
@@ -29,8 +30,17 @@ export class ContentService {
     const live = h.hero.slides.filter((s) => s.active && (!s.startsAt || new Date(s.startsAt) <= now) && (!s.endsAt || new Date(s.endsAt) > now));
     const ids = [...live.map((s) => s.mediaId), ...h.categories.items.map((c) => c.mediaId)].filter(Boolean) as string[]; const m = await this.media.viewMany(ids);
     const pic = (id?: string | null) => { const v = id ? m.get(id) : null; return v ? { src: v.src, srcset: v.srcset, width: v.width, height: v.height, blur: v.blur, color: v.color, alt: v.alt } : null; };
-    return { ...h, hero: { slides: (live.length ? live : defaultHome().hero.slides).map((s) => ({ ...s, image: pic(s.mediaId) })) }, categories: { ...h.categories, items: h.categories.items.map((c) => ({ ...c, image: pic(c.mediaId) })) } };
+    return { ...h, comingSoon: await this.comingSoon(), hero: { slides: (live.length ? live : defaultHome().hero.slides).map((s) => ({ ...s, image: pic(s.mediaId) })) }, categories: { ...h.categories, items: h.categories.items.map((c) => ({ ...c, image: pic(c.mediaId) })) } };
   }
+  /** What is "Coming soon": the saved setting when there is one, otherwise the COMING_SOON_COLLECTIONS default. Message is empty when the collection is on sale. */
+  async comingSoon(): Promise<Record<"men" | "kids", { active: boolean; message: string }>> {
+    const { data } = await this.raw("home"); const saved = (data as Home).comingSoon; const d = cfg().comingSoon;
+    const msg = { men: "Confident, refined and strong.", kids: "Elegant, approachable pieces for growing up." };
+    const one = (c: "men" | "kids") => saved?.[c] ? { active: saved[c].active, message: saved[c].message || msg[c] } : { active: d.includes(c), message: msg[c] };
+    return { men: one("men"), kids: one("kids") };
+  }
+  /** Collections that must stay out of lists, search, bags and checkout. */
+  async hiddenCollections(): Promise<string[]> { const c = await this.comingSoon(); return (["men", "kids"] as const).filter((k) => c[k].active); }
   async publicAnnouncement() { const { data } = await this.raw("announcement"); const a = data as { active: boolean; text: string; href: string }; return a.active && a.text ? a : null; }
   async pagesIndex() { const { data } = await this.raw("pages"); return Object.entries(data as Record<string, { title: string }>).map(([slug, p]) => ({ slug, title: p.title })); }
   async page(slug: string) { const { data } = await this.raw("pages"); const p = (data as Record<string, unknown>)[slug]; if (!p) throw new AppError("NOT_FOUND", "Page not found", 404); return { slug, ...(p as object) }; }
@@ -39,6 +49,7 @@ export class ContentService {
   async admin(k: string) {
     const key = this.key(k); const r = await this.raw(key); let media: Record<string, unknown> = {};
     if (key === "home") { const h = r.data as Home; const ids = [...h.hero.slides.map((s) => s.mediaId), ...h.categories.items.map((c) => c.mediaId)].filter(Boolean) as string[]; media = Object.fromEntries(await this.media.viewMany(ids)); }
+    if (key === "home") { const cs = await this.comingSoon(); r.data = { ...(r.data as Home), comingSoon: cs } as unknown; }
     return { key, ...r, media };
   }
 

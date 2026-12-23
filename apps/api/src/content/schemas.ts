@@ -13,7 +13,10 @@ export const slide = z.object({
   mediaId: uuid.nullable().optional(), active: z.boolean().default(true), startsAt: when, endsAt: when,
 }).refine((s) => !s.ctaLabel || !!s.ctaHref, { message: "A button needs a link", path: ["ctaHref"] }).refine((s) => !s.startsAt || !s.endsAt || new Date(s.endsAt) > new Date(s.startsAt), { message: "The end must be after the start", path: ["endsAt"] });
 
+const soon = z.object({ active: z.boolean(), message: text(160).default("") });
 export const homeSchema = z.object({
+  /** Collections that are not on sale yet. Left out until someone saves it, then the config default (men and kids) applies. */
+  comingSoon: z.object({ men: soon, kids: soon }).optional(),
   hero: z.object({ slides: z.array(slide).min(1, "Keep at least one banner").max(6) }),
   categories: z.object({ active: z.boolean().default(true), eyebrow: text(40).default(""), title: text(60).default(""), items: z.array(z.object({ title: text(40).min(1), collection: z.enum(["men", "kids"]), category: text(40).min(1), mediaId: uuid.nullable().optional() })).max(8) }),
   newArrivals: z.object({ active: z.boolean().default(true), eyebrow: text(40).default(""), title: text(60).default("") }),

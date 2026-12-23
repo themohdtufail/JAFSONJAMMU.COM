@@ -38,6 +38,8 @@ export const cfg = () => ({
   mediaUrlBase: (process.env.MEDIA_URL_BASE ?? "/api/v1/media").replace(/\/$/, ""), mediaDbMaxMb: Number(process.env.MEDIA_DB_MAX_MB ?? 200),
   /** Public contact details shown in the footer and on invoices. Set STORE_EMAIL / STORE_INSTAGRAM / STORE_TOWNS (comma separated) in the host settings when they are ready. */
   contact: { phone: process.env.STORE_PHONE ?? "+91 7006158072", email: process.env.STORE_EMAIL || null, instagram: process.env.STORE_INSTAGRAM || null, stores: (process.env.STORE_TOWNS ?? "").split(",").map((t) => t.trim()).filter(Boolean) },
+  /** Collections shown as "Coming soon" (and kept out of search, lists, bags and checkout) until switched on in the back-office (Shop content > Coming soon). Comma separated; unset means men and kids. */
+  comingSoon: (process.env.COMING_SOON_COLLECTIONS ?? "men,kids").split(",").map((t) => t.trim()).filter((t): t is "men" | "kids" => t === "men" || t === "kids"),
   locationCode: "JAFSON_JAMMU_SHOWROOM",
   freeShippingPaise: 199900, courierFeePaise: 9900, localFeePaise: 4900, localFreeAbovePaise: 99900,
   codFeePaise: 4900, codMaxPaise: 2000000, maxQtyPerLine: 10, reservationMinutes: 15, returnWindowDays: 7,

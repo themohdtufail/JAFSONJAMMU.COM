@@ -118,3 +118,7 @@ Run it with the three apps up: `node tests/e2e/responsive.mjs [screenshot-dir]` 
 - Needs owner approval to take effect: deploy of jafson-api (runs the migration, which updates demo product rows), jafson-web and jafson-admin.
 - Needs owner input: real contact details (email, Instagram, store towns, website address), domain and Render/Cloudflare names (`jafson*`), the stock-location code, GSTIN/CIN.
 - Not re-run after the rebrand: browser audits (a11y, responsive, csp, smoke, perf).
+
+## Coming soon for Men and Kids, brand kit pass (Dec 2026)
+- Done: Coming soon pages, API-level hiding of Men and Kids products, back-office switch, branded order emails, tests (`coming-soon.e2e.test.ts`).
+- Open: a Women collection (API enum, categories, admin editor) is needed before the shop has anything to sell; until then every product list is empty by design.

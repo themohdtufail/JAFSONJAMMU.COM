@@ -2,6 +2,7 @@ import { Inject, Injectable } from "@nestjs/common";
 import { Prisma } from "@prisma/client";
 import { PrismaService } from "../common/prisma.service";
 import { InventoryService } from "../inventory/inventory.service";
+import { ContentService } from "../content/content.service";
 import { MediaService } from "../media/media.service";
 import { AppError } from "../common/http";
 
@@ -15,7 +16,7 @@ export const stockStatus = (n: number) => (n <= 0 ? "OUT_OF_STOCK" : n <= 3 ? "L
 
 @Injectable()
 export class CatalogueService {
-  constructor(@Inject(PrismaService) private prisma: PrismaService, @Inject(InventoryService) private inv: InventoryService, @Inject(MediaService) private media: MediaService) {}
+  constructor(@Inject(PrismaService) private prisma: PrismaService, @Inject(InventoryService) private inv: InventoryService, @Inject(MediaService) private media: MediaService, @Inject(ContentService) private content: ContentService) {}
 
   private async dto(products: P[]) {
     const [avail, views] = await Promise.all([this.inv.availability(products.flatMap((p) => p.variants.map((v) => v.id))), this.media.viewMany(products.flatMap((p) => p.images.map((i) => i.mediaId)).filter(Boolean) as string[])]);
@@ -35,8 +36,9 @@ export class CatalogueService {
   }
 
   async list(q: { brand?: string; collection?: string; category?: string; filter?: string; sort?: string; q?: string; limit?: number }) {
-    const where: Prisma.ProductWhereInput = { status: "ACTIVE" };
-    if (q.collection) where.collection = q.collection;
+    const hidden = await this.content.hiddenCollections();
+    if (q.collection && hidden.includes(q.collection)) return [];
+    const where: Prisma.ProductWhereInput = { status: "ACTIVE", collection: q.collection ?? { notIn: hidden } };
     if (q.brand) where.brand = { equals: q.brand, mode: "insensitive" };
     if (q.category) where.category = { name: q.category };
     if (q.filter === "new") where.isNew = true;
@@ -52,7 +54,7 @@ export class CatalogueService {
   }
 
   async bySlug(slug: string) {
-    const p = await this.prisma.product.findFirst({ where: { slug, status: "ACTIVE" }, include });
+    const p = await this.prisma.product.findFirst({ where: { slug, status: "ACTIVE", collection: { notIn: await this.content.hiddenCollections() } }, include });
     if (!p) throw new AppError("NOT_FOUND", "Product not found", 404);
     const [dto] = await this.dto([p]);
     const related = await this.list({ collection: p.collection, limit: 5 });
@@ -60,7 +62,7 @@ export class CatalogueService {
   }
 
   async brands() {
-    const g = await this.prisma.product.groupBy({ by: ["brand"], where: { status: "ACTIVE" }, _count: true, orderBy: { brand: "asc" } });
+    const g = await this.prisma.product.groupBy({ by: ["brand"], where: { status: "ACTIVE", collection: { notIn: await this.content.hiddenCollections() } }, _count: true, orderBy: { brand: "asc" } });
     return g.map((b) => ({ name: b.brand, products: b._count }));
   }
 

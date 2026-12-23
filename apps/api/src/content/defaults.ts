@@ -4,8 +4,8 @@ import type { Home, Page } from "./schemas";
 /** What the storefront shows until the content is edited: the original two section banners, the original wording, and the original announcement. */
 export const defaultHome = (): Home => ({
   hero: { slides: [
-    { id: "menswear", theme: "men", eyebrow: "Menswear", headline: "Shirts, jackets and tees for every day.", text: "Free delivery above ₹1,999. Cash on delivery available.", ctaLabel: "Shop menswear", ctaHref: "/collections/men", mediaId: null, active: true },
-    { id: "kidswear", theme: "kids", eyebrow: "Kidswear", headline: "Soft, easy pieces for kids.", text: "Cotton for 2 to 11 years.", ctaLabel: "Shop kidswear", ctaHref: "/collections/kids", mediaId: null, active: true },
+    { id: "menswear", theme: "men", eyebrow: "Men · Coming soon", headline: "RASHEM ROOH Men", text: "Confident, refined and strong. Arriving soon.", ctaLabel: "See what is coming", ctaHref: "/collections/men", mediaId: null, active: true },
+    { id: "kidswear", theme: "kids", eyebrow: "Kids · Coming soon", headline: "RASHEM ROOH Kids", text: "Elegant, approachable pieces for growing up. Arriving soon.", ctaLabel: "See what is coming", ctaHref: "/collections/kids", mediaId: null, active: true },
   ] },
   categories: { active: true, eyebrow: "Browse", title: "Shop by category", items: [
     { title: "Blazers", collection: "men", category: "Blazers", mediaId: null }, { title: "T-Shirts", collection: "men", category: "T-Shirts", mediaId: null },

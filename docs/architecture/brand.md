@@ -36,3 +36,11 @@ Footer contact comes from the API (`STORE_PHONE`, `STORE_EMAIL`, `STORE_INSTAGRA
 - **Photography** is still stock imagery. Women's wine silk pattern and the stationery/packaging artwork live in the brand book, not in this repo; the old RASHEM ROOH packaging templates were removed.
 - **Dark theme** tokens exist; the apps ship the light theme only.
 - Invoices read **Order invoice** until `SELLER_GSTIN` is set. Hang tags still lack the Legal Metrology declarations (see the earlier note in `roadmap.md`).
+
+## Men and Kids: coming soon (Dec 2026)
+Men and Kids are not on sale yet. While a section is "coming soon":
+- `/collections/men` and `/collections/kids` show a Coming soon page in that division's colour world (Men noir and silver, Kids pearl and lilac) with its division logo from the kit; the header shows a "Soon" tag on both links.
+- Their products are hidden from lists, search, brands, product pages, bags, wishlists and checkout (API enforced, not just hidden on screen). The back-office still shows and edits them.
+- The home banners and category tiles say Coming soon.
+- **Switching on**: Back-office > Shop content > Home sections > Coming soon, untick Men or Kids and save. The first default comes from the `COMING_SOON_COLLECTIONS` host setting (men,kids); a saved back-office setting wins over it.
+- Nothing else is on sale until a Women collection exists: the catalogue only has `men` and `kids` collections today.

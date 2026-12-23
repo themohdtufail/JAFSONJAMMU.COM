@@ -6,7 +6,7 @@ import "./fx.css";
 import { Providers } from "@/components/Providers";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { getAnnouncement, getPagesIndex, getStore } from "@/lib/site";
+import { getAnnouncement, getCollections, getPagesIndex, getStore } from "@/lib/site";
 import { BagDrawer, SearchOverlay, Toasts } from "@/components/Drawers";
 
 export const metadata: Metadata = {
@@ -21,13 +21,14 @@ export const viewport: Viewport = { themeColor: "#150619", width: "device-width"
 export const revalidate = 60;
 
 export default async function Root({ children }: { children: ReactNode }) {
-  const [bar, index, store] = await Promise.all([getAnnouncement(), getPagesIndex(), getStore()]);
+  const [bar, index, store, cols] = await Promise.all([getAnnouncement(), getPagesIndex(), getStore(), getCollections()]);
+  const soon = cols.filter((c) => c.comingSoon).map((c) => c.slug);
   return (
     <html lang="en-IN">
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <Providers>
-          <Header announcement={bar?.active && bar.text ? { text: bar.text, href: bar.href } : null} /><main id="main">{children}</main><Footer pages={index} store={store} /><BagDrawer /><SearchOverlay /><Toasts />
+          <Header soon={soon} announcement={bar?.active && bar.text ? { text: bar.text, href: bar.href } : null} /><main id="main">{children}</main><Footer pages={index} store={store} /><BagDrawer /><SearchOverlay /><Toasts />
         </Providers>
       </body>
     </html>

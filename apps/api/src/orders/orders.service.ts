@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
 import { Prisma } from "@prisma/client";
+import { ContentService } from "../content/content.service";
 import { createHmac, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { PrismaService, Tx } from "../common/prisma.service";
@@ -43,7 +44,7 @@ type OrderFull = Prisma.OrderGetPayload<{ include: { items: true; history: true 
 export class OrdersService implements OnModuleInit, OnModuleDestroy {
   private log = new Logger("Orders");
   private timer?: NodeJS.Timeout;
-  constructor(@Inject(PrismaService) private prisma: PrismaService, @Inject(InventoryService) private inv: InventoryService, @Inject(GstService) private gst: GstService, @Inject(ThrottleService) private throttle: ThrottleService, @Inject(CouponsService) private coupons: CouponsService, @Inject(NotificationsService) private notify: NotificationsService) {}
+  constructor(@Inject(PrismaService) private prisma: PrismaService, @Inject(InventoryService) private inv: InventoryService, @Inject(GstService) private gst: GstService, @Inject(ThrottleService) private throttle: ThrottleService, @Inject(CouponsService) private coupons: CouponsService, @Inject(NotificationsService) private notify: NotificationsService, @Inject(ContentService) private content: ContentService) {}
 
   onModuleInit() { if (process.env.NODE_ENV !== "test") this.timer = setInterval(() => this.expireStale().catch((e) => this.log.error(e)), 60_000); }
   onModuleDestroy() { if (this.timer) clearInterval(this.timer); }
@@ -58,7 +59,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
   private async load(lines: { sku: string; quantity: number }[]) {
     const merged = new Map<string, number>();
     for (const l of lines) merged.set(l.sku, (merged.get(l.sku) ?? 0) + l.quantity);
-    const variants = await this.prisma.productVariant.findMany({ where: { sku: { in: [...merged.keys()] }, isActive: true, product: { status: "ACTIVE" } }, include: { product: { include: { images: { orderBy: { sortOrder: "asc" }, take: 1 } } } } });
+    const variants = await this.prisma.productVariant.findMany({ where: { sku: { in: [...merged.keys()] }, isActive: true, product: { status: "ACTIVE", collection: { notIn: await this.content.hiddenCollections() } } }, include: { product: { include: { images: { orderBy: { sortOrder: "asc" }, take: 1 } } } } });
     const missing = [...merged.keys()].filter((s) => !variants.find((v) => v.sku === s));
     if (missing.length) throw new AppError("INVALID_SKU", "Some items are no longer available", 422, { skus: missing });
     return variants.map((v) => { const q = merged.get(v.sku)!; if (q > cfg().maxQtyPerLine) throw new AppError("QUANTITY_LIMIT", `Maximum ${cfg().maxQtyPerLine} per item`, 422, { sku: v.sku }); return { v, quantity: q }; });
