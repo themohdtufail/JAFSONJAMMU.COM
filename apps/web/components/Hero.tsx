@@ -36,7 +36,7 @@ export function Hero({ slides }: { slides: Slide[] }) {
               {s.eyebrow && <p className="eyebrow">{s.eyebrow}</p>}
               {k === 0 ? <h1>{s.headline}</h1> : <h2>{s.headline}</h2>}
               {s.text && <p className="support">{s.text}</p>}
-              {s.ctaLabel && s.ctaHref && <Link href={s.ctaHref} className={`btn ${s.theme === "kids" ? "kids" : s.theme === "men" ? "dark" : "primary"}`}>{s.ctaLabel}</Link>}
+              {s.ctaLabel && s.ctaHref && <Link href={s.ctaHref} className={`btn ${s.theme === "kids" ? "kids" : "dark"}`}>{s.ctaLabel}</Link>}
             </div>
             {!s.image && <div className="h3-art mono" aria-hidden><img className="h3-mono" src={s.theme === "kids" ? "/brand/mark-midnight.svg" : "/brand/mark-metallic.svg"} alt="" width={571} height={461} /></div>}
             {s.image && <div className="h3-art" aria-hidden={!s.image.alt}><span className="h3-float"><Pic m={s.image} alt={s.image.alt} sizes="(min-width:1000px) 38vw, 90vw" priority={k === 0} ratio="4 / 5" w={960} /></span></div>}

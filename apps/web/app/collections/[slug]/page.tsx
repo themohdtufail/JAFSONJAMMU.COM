@@ -9,6 +9,7 @@ import { getCollections } from "@/lib/site";
 export const revalidate = 30;
 const defs: Record<string, { title: string; blurb: string; qs: string; kids?: boolean }> = {
   all: { title: "All products", blurb: "Menswear and kidswear.", qs: "" },
+  women: { title: "Women", blurb: "Dresses, coats, blazers and skirts.", qs: "collection=women" },
   men: { title: "Men", blurb: "Shirts, jackets, tees and jeans.", qs: "collection=men" },
   kids: { title: "Kids", blurb: "Soft cotton tees for 2 to 11 years.", qs: "collection=kids", kids: true },
   "new-arrivals": { title: "New arrivals", blurb: "The latest pieces in store.", qs: "filter=new" },

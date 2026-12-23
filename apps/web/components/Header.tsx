@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useShop } from "./Providers";
 
-const links: [string, string, string][] = [["Men", "/collections/men", "men"], ["Kids", "/collections/kids", "kids"], ["Brands", "/brands", "brands"], ["Sale", "/collections/sale", "sale"]];
+const links: [string, string, string][] = [["Women", "/collections/women", "women"], ["Men", "/collections/men", "men"], ["Kids", "/collections/kids", "kids"], ["Brands", "/brands", "brands"], ["Sale", "/collections/sale", "sale"]];
 const Bag = () => <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 7h12l1 13H5L6 7z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>;
 const Search = () => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>;
 const Heart = () => <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 20s-7-4.4-8.6-8.8C2.4 8.4 4 5.500 6.800 5.500c1.800 0 3.200.9 5.200 3 2-2.100 3.400-3 5.200-3 2.800 0 4.400 2.900 3.400 5.700C19 15.600 12 20 12 20z" /></svg>;

@@ -18,7 +18,7 @@ export const homeSchema = z.object({
   /** Collections that are not on sale yet. Left out until someone saves it, then the config default (men and kids) applies. */
   comingSoon: z.object({ men: soon, kids: soon }).optional(),
   hero: z.object({ slides: z.array(slide).min(1, "Keep at least one banner").max(6) }),
-  categories: z.object({ active: z.boolean().default(true), eyebrow: text(40).default(""), title: text(60).default(""), items: z.array(z.object({ title: text(40).min(1), collection: z.enum(["men", "kids"]), category: text(40).min(1), mediaId: uuid.nullable().optional() })).max(8) }),
+  categories: z.object({ active: z.boolean().default(true), eyebrow: text(40).default(""), title: text(60).default(""), items: z.array(z.object({ title: text(40).min(1), collection: z.enum(["women", "men", "kids"]), category: text(40).min(1), mediaId: uuid.nullable().optional() })).max(8) }),
   newArrivals: z.object({ active: z.boolean().default(true), eyebrow: text(40).default(""), title: text(60).default("") }),
   bestsellers: z.object({ active: z.boolean().default(true), eyebrow: text(40).default(""), title: text(60).default("") }),
   stores: z.object({ active: z.boolean().default(true), eyebrow: text(40).default(""), title: text(100).default(""), text: text(300).default(""), towns: text(200).default(""), phone: text(30).default("") }),

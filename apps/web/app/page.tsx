@@ -22,7 +22,7 @@ export default async function Home() {
   const fresh = products.filter((p) => p.isNew), best = products.filter((p) => p.isBest).slice(0, 8);
   const lowest = products.length ? Math.min(...products.map((p) => p.pricePaise)) : 0;
   const slides = home.hero.slides.map((s, i) => (i === 0 && lowest > 0 && s.theme === "men" && !s.text ? { ...s, text: `Prices from ${inr(lowest)}. Free delivery above ₹1,999.` } : s));
-  const { categories: cats, newArrivals, bestsellers, stores } = home; const soon = home.comingSoon; const isSoon = (c: "men" | "kids") => !!soon?.[c]?.active;
+  const { categories: cats, newArrivals, bestsellers, stores } = home; const soon = home.comingSoon; const isSoon = (c: string) => (c === "men" || c === "kids") && !!soon?.[c]?.active;
   const MARQUEE = [...(isSoon("men") || isSoon("kids") ? [`${[isSoon("men") && "Men", isSoon("kids") && "Kids"].filter(Boolean).join(" and ")} coming soon`] : []), ...BASE];
   return (
     <>
@@ -46,7 +46,7 @@ export default async function Home() {
             <Tilt key={t.title} className={`cat ${t.collection === "kids" ? "kids" : ""} ${isSoon(t.collection) ? "is-soon" : ""}`}><Link href={`/collections/${t.collection}?cat=${encodeURIComponent(t.category)}`} className="cat-a">
               <span className="cat-img">{t.image ? <Pic m={t.image} alt="" sizes="(min-width:1000px) 22vw, 47vw" w={640} />
                 : FALLBACK_IMG[t.category] ? <img src={img(FALLBACK_IMG[t.category]!)} alt="" loading="lazy" decoding="async" width={640} height={800} /> : null}</span>
-              {isSoon(t.collection) && <span className="soon-badge">Coming soon</span>}<span className="cat-name"><small>{t.collection === "kids" ? "Kids" : "Men"}</small>{t.title}</span></Link></Tilt>
+              {isSoon(t.collection) && <span className="soon-badge">Coming soon</span>}<span className="cat-name"><small>{t.collection === "kids" ? "Kids" : t.collection === "women" ? "Women" : "Men"}</small>{t.title}</span></Link></Tilt>
           ))}
         </div>
       </section>}

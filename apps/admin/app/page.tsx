@@ -32,7 +32,7 @@ export default function Dashboard() {
         <div className="chart" role="img" aria-label="Daily revenue for the last 14 days">{d.daily.map((x, i) => (
           <div key={x.day} className={`bar ${i === d.daily.length - 1 ? "today" : ""}`} title={`${x.day}: ${inr(x.revenuePaise)}, ${x.orders} orders`}><i style={{ height: `${Math.max(1, (x.revenuePaise / max) * 100)}%` }} /><span>{x.day.slice(8)}</span></div>))}</div></div>
       <div className="card"><h2>Men vs Kids, 30 days</h2>{d.collections.length === 0 ? <p className="empty">No sales yet</p> : <div className="hbar">{d.collections.map((c) => (
-        <div key={c.collection}><header><span>{c.collection === "men" ? "Men" : "Kids"}</span><b>{inr(c.revenuePaise)} · {Math.round((c.revenuePaise / colTotal) * 100)}%</b></header><div className="track"><i className={c.collection === "kids" ? "o" : ""} style={{ width: `${(c.revenuePaise / colTotal) * 100}%` }} /></div></div>))}</div>}
+        <div key={c.collection}><header><span>{c.collection === "women" ? "Women" : c.collection === "men" ? "Men" : "Kids"}</span><b>{inr(c.revenuePaise)} · {Math.round((c.revenuePaise / colTotal) * 100)}%</b></header><div className="track"><i className={c.collection === "kids" ? "o" : ""} style={{ width: `${(c.revenuePaise / colTotal) * 100}%` }} /></div></div>))}</div>}
         <h2 style={{ marginTop: 28 }}>By channel, 30 days</h2>{d.channels.length === 0 ? <p className="empty">No sales yet</p> : <div className="hbar">{d.channels.map((c) => (
           <div key={c.type}><header><span>{CH[c.type] ?? label(c.type)}</span><b>{inr(c.revenuePaise)} · {c.orders}</b></header><div className="track"><i style={{ width: `${(c.revenuePaise / chMax) * 100}%` }} /></div></div>))}</div>}</div>
     </div>

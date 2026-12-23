@@ -20,7 +20,7 @@ Read in this order: this file, `docs/architecture/spec.md` (the approved require
     pnpm db:setup && pnpm db:seed          # needs Postgres and apps/api/.env
     pnpm -r typecheck
     pnpm -r test                           # API tests run against a real rashem_test database
-    pnpm e2e                               # browser smoke; needs API, web and admin running, and the API started with COMING_SOON_COLLECTIONS= (empty) so Men and Kids products can be bought
+    pnpm e2e                               # browser smoke; needs API, web and admin running; the journeys buy from the Women collection (Men and Kids are Coming soon by default)
     node tests/e2e/gst.mjs                 # GST journey; needs the API in tax mode
 
 ## Conventions

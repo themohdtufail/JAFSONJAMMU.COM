@@ -8,8 +8,8 @@ import { MediaPicker, Thumb } from "@/components/Media";
 
 interface Item { key: string; mediaId: string | null; src: string; srcset: { w: number; url: string }[]; kind: "IMAGE" | "VIDEO"; alt: string; color: string | null; poster: string | null; external: boolean }
 interface V { sku: string; colour: string; hex: string; size: string; isActive: boolean; barcode: string | null; onHand: number; reserved: number; available: number }
-interface P { slug: string; name: string; brand: string; description: string; collection: "men" | "kids"; category: string; fabric: string; fit: string; status: "ACTIVE" | "DRAFT"; isNew: boolean; isBest: boolean; sortOrder: number; pricePaise: number; compareAtPaise: number | null; gstRateBps: number; hsnCode: string | null; media: { id: string; kind: "IMAGE" | "VIDEO"; alt: string; mediaId: string | null; src: string; srcset: { w: number; url: string }[]; color: string | null; poster: string | null; external: boolean }[]; variants: V[]; categories: string[] }
-const SIZES = { men: ["S", "M", "L", "XL", "XXL"], kids: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-11Y"] };
+interface P { slug: string; name: string; brand: string; description: string; collection: "women" | "men" | "kids"; category: string; fabric: string; fit: string; status: "ACTIVE" | "DRAFT"; isNew: boolean; isBest: boolean; sortOrder: number; pricePaise: number; compareAtPaise: number | null; gstRateBps: number; hsnCode: string | null; media: { id: string; kind: "IMAGE" | "VIDEO"; alt: string; mediaId: string | null; src: string; srcset: { w: number; url: string }[]; color: string | null; poster: string | null; external: boolean }[]; variants: V[]; categories: string[] }
+const SIZES = { women: ["XS", "S", "M", "L", "XL"], men: ["S", "M", "L", "XL", "XXL"], kids: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-11Y"] };
 const move = <T,>(a: T[], i: number, d: number) => { const j = i + d; if (j < 0 || j >= a.length) return a; const c = [...a]; [c[i], c[j]] = [c[j]!, c[i]!]; return c; };
 let k = 0; const key = () => `i${++k}`;
 
@@ -25,7 +25,7 @@ export default function ProductEditor() {
   const addPicked = (ms: MediaItem[]) => { setItems((c) => [...c, ...ms.map((m) => ({ key: key(), mediaId: m.id, src: m.src, srcset: m.srcset, kind: m.kind, alt: m.alt, color: m.color, poster: m.poster, external: false }))]); setPick(null); };
   const saveMedia = () => run("media", () => adm(`/admin/products/${slug}/media`, { method: "PUT", body: { items: items.map((i) => (i.mediaId ? { mediaId: i.mediaId, alt: i.alt } : { url: i.src, alt: i.alt })) } }), "Pictures saved");
   const sizes = nvf.sizes.concat(nvf.custom.split(",").map((s) => s.trim()).filter(Boolean)); const store = process.env.NEXT_PUBLIC_STORE_URL ?? "http://localhost:3000";
-  return (<><PageHead title={p.name} sub={`${p.collection === "men" ? "Men" : "Kids"} · ${p.category} · /products/${p.slug}`}>
+  return (<><PageHead title={p.name} sub={`${p.collection === "women" ? "Women" : p.collection === "men" ? "Men" : "Kids"} · ${p.category} · /products/${p.slug}`}>
       <span className={`pill ${p.status === "ACTIVE" ? "ok" : "warn"}`}>{p.status === "ACTIVE" ? "Published" : "Draft"}</span>
       <button className="btn" disabled={busy === "status"} onClick={() => run("status", () => adm(`/admin/products/${slug}/status`, { method: "PUT", body: { status: p.status === "ACTIVE" ? "DRAFT" : "ACTIVE" } }), p.status === "ACTIVE" ? "Hidden from the shop" : "Published to the shop")}>{p.status === "ACTIVE" ? "Unpublish" : "Publish"}</button>
       {p.status === "ACTIVE" && <a className="btn sec" href={`${store}/products/${p.slug}`} target="_blank" rel="noreferrer">View in shop ↗</a>}<Link className="btn sec" href={`/products/${p.slug}/tags`}>Hang tags</Link><Link className="btn sec" href="/products">All products</Link></PageHead>

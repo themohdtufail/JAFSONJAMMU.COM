@@ -9,7 +9,7 @@ const check = async (p, tag) => { pages++; const v = await p.evaluate(() => wind
 try {
   const p = await (await b.newContext({ viewport: { width: 1280, height: 900 } })).newPage(); await watch(p, "shop");
   await p.goto(W); await p.waitForTimeout(800); await check(p, "shop /");
-  await p.goto(`${W}/collections/men`); await p.waitForSelector(".card:not(:has(.badge.dark))"); await check(p, "shop /collections/men");
+  await p.goto(`${W}/collections/women`); await p.waitForSelector(".card:not(:has(.badge.dark))"); await check(p, "shop /collections/men");
   await p.click(".card:not(:has(.badge.dark)) >> nth=0"); await p.waitForURL("**/products/**"); await p.waitForSelector(".sizes button:not(.off)"); await p.click(".sizes button:not(.off) >> nth=0"); await p.click(".actions .btn.primary"); await p.waitForSelector(".drawer.on .line"); await check(p, "shop product and bag");
   await p.goto(`${W}/checkout`); await p.waitForSelector(".sum .row"); await check(p, "shop /checkout");
   await p.evaluate(() => new Promise((res) => { const s = document.createElement("script"); s.src = "https://checkout.razorpay.com/v1/checkout.js"; s.onload = s.onerror = () => res(null); document.head.appendChild(s); })); await check(p, "shop razorpay script"); // blocked by the network is fine; blocked by our policy is not

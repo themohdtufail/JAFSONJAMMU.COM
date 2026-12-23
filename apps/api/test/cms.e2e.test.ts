@@ -19,7 +19,7 @@ async function staffToken(email: string, role: "STAFF" | "MANAGER") { await api(
 
 describe("site content: banners, announcement and pages", () => {
   it("shows the original content until someone edits it, and the public endpoints are cacheable and need no sign-in", async () => {
-    const h = await api().get("/v1/content/home"); expect(h.status).toBe(200); expect(h.headers["cache-control"]).toContain("stale-while-revalidate"); expect(h.body.data.hero.slides.map((s: any) => s.id)).toEqual(["menswear", "kidswear"]); expect(h.body.data.hero.slides[0].image).toBeNull();
+    const h = await api().get("/v1/content/home"); expect(h.status).toBe(200); expect(h.headers["cache-control"]).toContain("stale-while-revalidate"); expect(h.body.data.hero.slides.map((s: any) => s.id)).toEqual(["womenswear", "menswear", "kidswear"]); expect(h.body.data.hero.slides[0].image).toBeNull();
     expect((await api().get("/v1/content/announcement")).body.data).toMatchObject({ active: true }); const idx = (await api().get("/v1/content/pages")).body.data; expect(idx.map((p: any) => p.slug)).toEqual(expect.arrayContaining(["about", "faq", "shipping", "returns", "privacy", "terms", "contact"]));
     const about = (await api().get("/v1/content/pages/about")).body.data; expect(about.title).toBe("About RASHEM ROOH"); expect(about.sections[0]).toMatchObject({ heading: "The brand" }); expect((await api().get("/v1/content/pages/nope")).status).toBe(404);
   });
@@ -55,7 +55,7 @@ describe("site content: banners, announcement and pages", () => {
     expect((await putC("home", home, v)).status).toBe(200); const slides = (await api().get("/v1/content/home")).body.data.hero.slides; expect(slides.map((s: any) => s.id)).toEqual(["live-now"]); expect(slides[0].image).toMatchObject({ alt: "Hero picture" }); expect(slides[0].image.srcset.length).toBeGreaterThan(2); expect(slides[0].image.blur).toMatch(/^data:image\/webp/);
     expect((await api().delete(`/v1/admin/media/${pic.id}`).set(A)).body.error.code).toBe("MEDIA_IN_USE");
     const v2 = (await getC("home")).version; home.hero.slides = [slide("future-only", { startsAt: new Date(Date.now() + 86400_000).toISOString() })]; await putC("home", home, v2);
-    expect((await api().get("/v1/content/home")).body.data.hero.slides.map((s: any) => s.id)).toEqual(["menswear", "kidswear"]); // nothing live: the original banners, not an empty hero
+    expect((await api().get("/v1/content/home")).body.data.hero.slides.map((s: any) => s.id)).toEqual(["womenswear", "menswear", "kidswear"]); // nothing live: the original banners, not an empty hero
   });
 
   it("pages: edit one, add a new one, switch the announcement off; plain text is stored as text", async () => {

@@ -122,3 +122,7 @@ Run it with the three apps up: `node tests/e2e/responsive.mjs [screenshot-dir]` 
 ## Coming soon for Men and Kids, brand kit pass (Dec 2026)
 - Done: Coming soon pages, API-level hiding of Men and Kids products, back-office switch, branded order emails, tests (`coming-soon.e2e.test.ts`).
 - Open: a Women collection (API enum, categories, admin editor) is needed before the shop has anything to sell; until then every product list is empty by design.
+
+## Women collection (Dec 2026)
+- Done: Women collection end to end, nine demo products, tests (API 214 pass, smoke journey now buys from Women), docs.
+- Open: real Women products, photography and the size chart; the production seed only adds the demo Women products if `ALLOW_DEMO_CATALOGUE=1` is still set on the API (it is today), so a deploy will insert them.

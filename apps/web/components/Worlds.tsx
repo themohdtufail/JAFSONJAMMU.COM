@@ -4,7 +4,7 @@ import { Tilt } from "./Tilt";
 /** The three divisions as three colour worlds, each with its logo from the brand kit. Men and Kids carry a Coming soon label while they are not on sale. */
 export function Worlds({ soon }: { soon: { men: boolean; kids: boolean } }) {
   const items = [
-    { k: "women", name: "Women", line: "Refined, elegant and premium.", href: "/pages/about", cta: "About RASHEM ROOH", badge: "" },
+    { k: "women", name: "Women", line: "Refined, elegant and premium.", href: "/collections/women", cta: "Shop Women", badge: "" },
     { k: "men", name: "Men", line: "Confident, refined and strong.", href: "/collections/men", cta: soon.men ? "See what is coming" : "Shop Men", badge: soon.men ? "Coming soon" : "" },
     { k: "kids", name: "Kids", line: "Elegant, approachable and fresh.", href: "/collections/kids", cta: soon.kids ? "See what is coming" : "Shop Kids", badge: soon.kids ? "Coming soon" : "" },
   ] as const;

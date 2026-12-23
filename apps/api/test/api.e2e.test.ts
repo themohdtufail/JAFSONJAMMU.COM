@@ -45,7 +45,7 @@ describe("catalogue", () => {
   it("returns 404 in the error envelope for unknown product", async () => {
     const r = await api().get("/v1/products/nope"); expect(r.status).toBe(404); expect(r.body).toMatchObject({ success: false, error: { code: "NOT_FOUND" } });
   });
-  it("rejects invalid query with a validation error", async () => { expect((await api().get("/v1/products?collection=women")).status).toBe(422); });
+  it("rejects invalid query with a validation error", async () => { expect((await api().get("/v1/products?collection=toddlers")).status).toBe(422); });
 });
 
 describe("checkout & stock reservation", () => {

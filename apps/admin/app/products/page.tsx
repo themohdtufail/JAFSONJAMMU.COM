@@ -5,7 +5,7 @@ import { adm, inr, msg } from "@/lib/api";
 import { Modal, PageHead, useAdmin, useLoad } from "@/components/Shell";
 
 interface P { slug: string; name: string; collection: string; category: string; status: string; isNew: boolean; isBest: boolean; image: string | null; pricePaise: number; compareAtPaise: number | null; variants: number; available: number; description: string; hsnCode: string | null; gstRateBps: number }
-const blank = { name: "", collection: "men", category: "", description: "", fabric: "", fit: "", price: "", compare: "", gst: "5", hsn: "", images: "", colours: "Black:#1d1d1d", sizes: "S, M, L, XL", stock: "5", status: "DRAFT" };
+const blank = { name: "", collection: "women", category: "", description: "", fabric: "", fit: "", price: "", compare: "", gst: "5", hsn: "", images: "", colours: "Black:#1d1d1d", sizes: "S, M, L, XL", stock: "5", status: "DRAFT" };
 
 export default function Products() {
   const { can, toast } = useAdmin(); const { data, err, reload } = useLoad(() => adm<P[]>("/admin/products"), []);
@@ -31,7 +31,7 @@ export default function Products() {
     <div className="filters"><input className="in" placeholder="Search products…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search products" /></div>
     {err && <div className="err-box">{err}</div>}
     <div className="tbl"><table><thead><tr><th><span className="sr">Photo</span></th><th>Product</th><th>Status</th><th className="num">Price</th><th className="num">Variants</th><th className="num">Available</th><th><span className="sr">Actions</span></th></tr></thead><tbody>
-      {rows.map((p) => (<tr key={p.slug}><td style={{ width: 56 }}>{p.image && <img className="thumb" src={p.image} alt="" />}</td><td><b>{p.name}</b><small>{p.collection === "men" ? "Men" : "Kids"} · {p.category} · GST {p.gstRateBps / 100}%{p.hsnCode ? ` · HSN ${p.hsnCode}` : " · HSN missing"}</small></td><td><span className={`pill ${p.status === "ACTIVE" ? "ok" : "warn"}`}>{p.status === "ACTIVE" ? "Published" : "Draft"}</span></td>
+      {rows.map((p) => (<tr key={p.slug}><td style={{ width: 56 }}>{p.image && <img className="thumb" src={p.image} alt="" />}</td><td><b>{p.name}</b><small>{p.collection === "women" ? "Women" : p.collection === "men" ? "Men" : "Kids"} · {p.category} · GST {p.gstRateBps / 100}%{p.hsnCode ? ` · HSN ${p.hsnCode}` : " · HSN missing"}</small></td><td><span className={`pill ${p.status === "ACTIVE" ? "ok" : "warn"}`}>{p.status === "ACTIVE" ? "Published" : "Draft"}</span></td>
         <td className="num">{inr(p.pricePaise)}{p.compareAtPaise && <small><s>{inr(p.compareAtPaise)}</s></small>}</td><td className="num">{p.variants}</td><td className="num"><span className={`pill ${p.available === 0 ? "bad" : p.available <= 12 ? "warn" : "ok"}`}>{p.available}</span></td>
         <td className="num">{can("MANAGER") && <div className="actions" style={{ justifyContent: "flex-end" }}><Link className="btn sm" href={`/products/${p.slug}`}>Edit</Link><Link className="btn sm sec" href={`/products/${p.slug}/tags`}>Hang tags</Link><button className="btn sm sec" onClick={() => { setEdit(p); setPrice(String(p.pricePaise / 100)); setCmp(p.compareAtPaise ? String(p.compareAtPaise / 100) : ""); setHsn(p.hsnCode ?? ""); setRate(String(p.gstRateBps / 100)); setE(""); }}>Edit price & tax</button><button className="btn sm" onClick={() => toggle(p)}>{p.status === "ACTIVE" ? "Unpublish" : "Publish"}</button></div>}</td></tr>))}
       {data && rows.length === 0 && <tr><td colSpan={7} className="empty">No products.</td></tr>}{!data && !err && <tr><td colSpan={7} className="empty">Loading…</td></tr>}</tbody></table></div>
@@ -40,7 +40,7 @@ export default function Products() {
       <div className="mf"><button className="btn sec" onClick={() => setEdit(null)}>Cancel</button><button className="btn" disabled={busy || !price || rate === ""} onClick={saveEdit}>{busy ? "Saving…" : "Save"}</button></div></Modal>}
     {creating && <Modal title="New product" onClose={() => setCreating(false)} wide><div className="fields">
       <label className="w2">Name<input value={f.name} onChange={set("name")} placeholder="e.g. Linen Camp-Collar Shirt" autoFocus /></label>
-      <label>Collection<select value={f.collection} onChange={set("collection")}><option value="men">Men</option><option value="kids">Kids</option></select></label><label>Category<input value={f.category} onChange={set("category")} placeholder="Shirts, Jackets, T-Shirts…" /></label>
+      <label>Collection<select value={f.collection} onChange={set("collection")}><option value="women">Women</option><option value="men">Men</option><option value="kids">Kids</option></select></label><label>Category<input value={f.category} onChange={set("category")} placeholder="Shirts, Jackets, T-Shirts…" /></label>
       <label className="w2">Description<textarea value={f.description} onChange={set("description")} /></label>
       <label>Fabric<input value={f.fabric} onChange={set("fabric")} placeholder="100% cotton" /></label><label>Fit<input value={f.fit} onChange={set("fit")} placeholder="Regular fit" /></label>
       <label>Selling price (₹, GST included)<input type="number" min={1} value={f.price} onChange={set("price")} /></label><label>Compare-at price (₹, optional)<input type="number" min={1} value={f.compare} onChange={set("compare")} /></label>

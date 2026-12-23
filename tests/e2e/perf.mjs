@@ -5,7 +5,7 @@ const W = process.argv[2] ?? process.env.WEB_URL ?? "http://localhost:3000";
 const PROFILES = { slow4g: { down: 1.6e6 / 8, up: 0.75e6 / 8, rtt: 150 }, fast4g: { down: 9e6 / 8, up: 4.5e6 / 8, rtt: 60 }, "3g": { down: 0.4e6 / 8, up: 0.4e6 / 8, rtt: 400 }, wifi: { down: 30e6 / 8, up: 15e6 / 8, rtt: 20 } };
 const net = PROFILES[process.env.NET ?? "slow4g"]; const cpu = Number(process.env.CPU ?? 4);
 const slug = (await (await fetch(`http://localhost:4000/v1/products`)).json()).data[0].slug;
-const pages = [["home", "/"], ["collection", "/collections/men"], ["product", `/products/${slug}`], ["checkout", "/checkout"]];
+const pages = [["home", "/"], ["collection", "/collections/women"], ["product", `/products/${slug}`], ["checkout", "/checkout"]];
 const b = await chromium.launch(); const rows = [];
 for (const [name, path] of pages) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); const p = await ctx.newPage(); const cdp = await ctx.newCDPSession(p);

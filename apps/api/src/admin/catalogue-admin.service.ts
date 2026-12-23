@@ -106,7 +106,7 @@ export class CatalogueAdminService {
 
   // ---------- categories ----------
   async categories() { const cs = await this.prisma.category.findMany({ orderBy: [{ collection: "asc" }, { sortOrder: "asc" }], include: { _count: { select: { products: true } } } }); return cs.map((c) => ({ slug: c.slug, name: c.name, collection: c.collection, sortOrder: c.sortOrder, isActive: c.isActive, imageUrl: c.imageUrl, products: c._count.products })); }
-  async createCategory(d: { name: string; collection: "men" | "kids"; mediaId?: string }, actor: string) {
+  async createCategory(d: { name: string; collection: "women" | "men" | "kids"; mediaId?: string }, actor: string) {
     const slug = `${d.collection}-${slugify(d.name)}`; if (await this.prisma.category.findUnique({ where: { slug } })) throw new AppError("CATEGORY_EXISTS", "That category already exists.", 409);
     const imageUrl = d.mediaId ? await this.picture(d.mediaId) : null; const max = await this.prisma.category.aggregate({ where: { collection: d.collection }, _max: { sortOrder: true } });
     await this.prisma.$transaction([this.prisma.category.create({ data: { slug, name: d.name, collection: d.collection, sortOrder: (max._max.sortOrder ?? 0) + 1, imageUrl } }), this.prisma.auditLog.create({ data: { actor, action: "CATEGORY_CREATE", entity: "CATEGORY", entityId: slug } })]); return { slug };

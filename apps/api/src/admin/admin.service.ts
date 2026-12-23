@@ -14,7 +14,7 @@ const n = (v: unknown) => Number(v ?? 0);
 
 const hsn = z.string().trim().regex(/^\d{4}(\d{2}(\d{2})?)?$/, "HSN is 4, 6 or 8 digits");
 export const productSchema = z.object({
-  name: z.string().min(3).max(120), brand: z.string().min(2).max(60), collection: z.enum(["men", "kids"]), category: z.string().min(2).max(40),
+  name: z.string().min(3).max(120), brand: z.string().min(2).max(60), collection: z.enum(["women", "men", "kids"]), category: z.string().min(2).max(40),
   description: z.string().min(10).max(2000), fabric: z.string().min(2).max(120), fit: z.string().min(2).max(60),
   pricePaise: z.number().int().min(100).max(100_000_00), compareAtPaise: z.number().int().min(100).nullable().optional(),
   gstRateBps: z.number().int().min(0).max(2800).default(500), hsnCode: hsn.optional(),

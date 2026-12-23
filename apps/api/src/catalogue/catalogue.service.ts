@@ -73,6 +73,7 @@ export class CatalogueService {
 
   sizeGuides() {
     return {
+      women: { columns: ["Size", "Bust", "Waist", "Hip"], unit: "cm", rows: [["XS", 81, 66, 89], ["S", 86, 71, 94], ["M", 91, 76, 99], ["L", 97, 82, 104], ["XL", 102, 87, 109]] },
       men: { columns: ["Size", "Chest", "Waist", "Shoulder", "Length"], unit: "cm", rows: [["S", 92, 78, 43, 68], ["M", 98, 84, 45, 70], ["L", 104, 90, 47, 72], ["XL", 110, 96, 49, 74], ["XXL", 116, 102, 51, 76]] },
       kids: { columns: ["Size", "Age", "Height", "Chest", "Waist"], unit: "cm", rows: [["2-3Y", "2–3 yrs", 98, 54, 52], ["4-5Y", "4–5 yrs", 110, 58, 54], ["6-7Y", "6–7 yrs", 122, 63, 56], ["8-9Y", "8–9 yrs", 134, 68, 59], ["10-11Y", "10–11 yrs", 146, 74, 62]] },
     };

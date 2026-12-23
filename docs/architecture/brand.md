@@ -49,3 +49,8 @@ Men and Kids are not on sale yet. While a section is "coming soon":
 - **Pictures** in `apps/web/public/world/` (webp, 640 and full widths, 5 to 37 kB each) come from the RASHEM ROOH Women brand book: the silk wave textures (wine and ivory), the gift box, hang tags, shopping bag, labels, mailer and storefront mockups. They are brand design pictures, not product photos. Product photography is still needed.
 - **Home page**: silk drifting behind the banners with the metallic R floating in 3D, a word-by-word "An expression of you." statement, three colour-world cards (Women wine, Men noir, Kids pearl) with tilt, a brand-world picture gallery drifting at different speeds, a thin scroll progress line and cross-page fades (View Transitions).
 - **Rules**: one small scroll listener (`components/ScrollFX.tsx`) writes CSS variables only; nothing animates for reduced motion, data saver or 2G (`lib/fx.ts`), and the text is always readable without it. First load of the home page is about 225 kB.
+
+## Women collection (Dec 2026)
+- `women` is a third collection beside `men` and `kids` (API enums, admin pickers, categories, size guide, nav, home banners and tiles). It is never "coming soon"; only Men and Kids use that switch.
+- The demo catalogue gained nine Women products (coats, dresses, blazers, a skirt, a shirt and a knit) with stock photos. They are demo data (`ALLOW_DEMO_CATALOGUE=1` in production, SKUs `JF016` onward); replace them with real products and photography from Back-office > Products.
+- The Women size chart (XS to XL, bust, waist and hip in cm) is an indicative standard chart, not measured from RASHEM ROOH garments: check it against the real patterns before relying on it.

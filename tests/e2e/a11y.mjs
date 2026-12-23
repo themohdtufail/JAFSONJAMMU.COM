@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 const axeSrc = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const W = process.env.WEB_URL ?? "http://localhost:3000", A = process.env.ADMIN_URL ?? "http://localhost:3001";
 const email = process.env.ADMIN_EMAIL ?? "owner@rashemrooh.local", password = process.env.ADMIN_PASSWORD ?? "dev-owner-password-123";
-const shop = ["/", "/collections/men", "/collections/kids", "/checkout", "/track", "/wishlist", "/returns", "/size-guide", "/shipping", "/faqs", "/about", "/privacy", "/terms", "/contact"];
+const shop = ["/", "/collections/women", "/collections/men", "/collections/kids", "/checkout", "/track", "/wishlist", "/returns", "/size-guide", "/shipping", "/faqs", "/about", "/privacy", "/terms", "/contact"];
 const back = ["/", "/orders", "/inventory", "/products", "/returns", "/customers", "/promotions", "/messages", "/reports", "/gst", "/store-ops", "/audit", "/security"];
 const b = await chromium.launch(); let bad = 0;
 const scan = async (p, url, label) => {

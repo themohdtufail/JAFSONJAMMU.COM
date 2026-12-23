@@ -13,7 +13,7 @@ try {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); const p = await ctx.newPage();
   p.on("pageerror", (e) => errors.push(e.message));
   await p.goto(W); must(await p.locator("h1").first().isVisible(), "home renders"); ok("home page loads");
-  await p.goto(`${W}/collections/men`); await p.waitForSelector(".card"); must((await p.locator(".card").count()) > 3, "men collection lists products"); ok("collection lists products");
+  await p.goto(`${W}/collections/women`); await p.waitForSelector(".card"); must((await p.locator(".card").count()) > 3, "men collection lists products"); ok("collection lists products");
   await p.click(".card:not(:has(.badge.dark)) >> nth=0"); await p.waitForURL("**/products/**"); await p.waitForSelector(".sizes button:not(.off)");
   await p.click(".actions .btn.primary", { force: true }); must(await p.locator(".field-err").isVisible(), "size is required"); ok("adding without a size is blocked with a message");
   await p.click(".sizes button:not(.off) >> nth=0"); await p.click(".actions .btn.primary"); await p.waitForSelector(".drawer.on .line"); ok("added to bag");
